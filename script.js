@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DICCT 2027 — Dark Summit Demo Interactions (Vanilla ES6)
+   DICCT '27 — Interactive Poster Edition (Zero dependencies, ES6+)
    ========================================================================== */
 
 (() => {
@@ -7,84 +7,81 @@
 
   const SPEAKERS = [
     {
-      tag: 'Keynote 01',
+      tag: 'K—01 // AI & HPC',
       name: 'Dr. Ananya Kulkarni',
-      org: 'Director, Distributed AI Systems · Centre for AI & HPC, Dehradun',
-      talk: 'Verifiable Intelligence: Reliable Models on Constrained Compute',
-      bio: 'Leading high-performance computing initiatives at Graphic Era University, Dr. Kulkarni focuses on quantized inference pipelines, energy-aware clusters, and reproducible model evaluation across academia and industry.'
+      org: 'Centre for AI & HPC · Graphic Era University, Dehradun',
+      talk: 'Verifiable Intelligence on Constrained Compute',
+      bio: 'Leading high-performance computing initiatives at Graphic Era University, Dr. Kulkarni builds quantized inference pipelines, energy-aware clusters, and reproducible evaluation frameworks deployed across academia and industry.'
     },
     {
-      tag: 'Keynote 02',
+      tag: 'K—02 // DESIGN & GRAPHICS',
       name: 'Prof. Henrik Lindholm',
       org: 'Chair of Computational Design · Nordic Institute of Visual Media',
-      talk: 'Quiet Interfaces: Precision Grids, Typography & Low-Noise Software',
-      bio: 'With two decades bridging editorial typography and human-computer interaction, Prof. Lindholm examines why restraint, grid clarity, and minimal motion consistently outperform decorative UI trends.'
+      talk: 'Quiet Interfaces: Precision Grids & Low-Noise Software',
+      bio: 'With two decades bridging editorial typography and human-computer interaction, Prof. Lindholm studies why restraint, grid clarity, and minimal motion consistently outperform decorative interface trends.'
     },
     {
-      tag: 'Keynote 03',
+      tag: 'K—03 // SMART SYSTEMS',
       name: 'Dr. Mei-Ling Zhou',
-      org: 'Principal Researcher, Smart Cities · Tongji University, Shanghai',
-      talk: 'Resilient Urban Sensing: From Lab Prototype to City Scale',
-      bio: 'Dr. Zhou builds low-power sensor networks for air-quality monitoring, transit optimization, and sustainable ecosystems across Himalayan and coastal research corridors.'
+      org: 'Principal Researcher · Tongji University, Shanghai',
+      talk: 'Resilient Urban Sensing: From Lab to City Scale',
+      bio: 'Dr. Zhou builds low-power sensor networks for air-quality monitoring, transit optimization, and sustainable Himalayan and coastal research corridors.'
     },
     {
-      tag: 'Plenary',
+      tag: 'PL—01 // INDUSTRY',
       name: 'Rohan Deshmukh',
       org: 'VP of Platform Engineering · Apex Cloud Systems, Bengaluru',
-      talk: 'Closing the Gap Between Published Papers & Production Systems',
-      bio: 'A veteran systems architect overseeing multi-region cloud platforms, Rohan shares practical playbooks for turning academic prototypes into fault-tolerant production products.'
+      talk: 'Closing the Gap Between Papers & Production Systems',
+      bio: 'A veteran systems architect overseeing multi-region cloud platforms, Rohan shares practical playbooks for turning academic prototypes into fault-tolerant production software.'
     }
   ];
 
   const SCHEDULE = {
     1: [
-      { time: '09:00 – 09:45', title: 'Delegate Check-In & Morning Coffee', sub: 'Silver Jubilee Foyer · Badge & Kit Collection', kind: 'General', room: 'Main Atrium' },
-      { time: '10:00 – 11:00', title: 'Inaugural Ceremony & Presidential Address', sub: 'Prof. Dr. Kamal Ghanshala & Invited Guests', kind: 'Keynote', room: 'Convention Hall A' },
-      { time: '11:30 – 12:30', title: 'Verifiable Intelligence on Constrained Compute', sub: 'Dr. Ananya Kulkarni · Centre for AI & HPC', kind: 'Keynote', room: 'Convention Hall A' },
-      { time: '14:00 – 15:30', title: 'Paper Session 1A: Distributed ML & Edge Systems', sub: '6 peer-reviewed presentations · CSE Department', kind: 'AI & HPC', room: 'Auditorium B' },
-      { time: '16:00 – 17:30', title: 'Studio Lab: Modern Design Systems', sub: 'UX & Interaction Design Cohort', kind: 'Design', room: 'iMac Design Lab' }
+      { time: '09:00–09:45', title: 'Check-In & Coffee', sub: 'Silver Jubilee Foyer · Badge & kit pickup', tag: 'General', room: 'ATRIUM' },
+      { time: '10:00–11:00', title: 'Inaugural Address', sub: 'Prof. Dr. Kamal Ghanshala & invited dignitaries', tag: 'Keynote', room: 'HALL A' },
+      { time: '11:30–12:30', title: 'Verifiable Intelligence on Constrained Compute', sub: 'Dr. Ananya Kulkarni · Centre for AI & HPC', tag: 'Keynote', room: 'HALL A' },
+      { time: '14:00–15:30', title: 'Session 1A: Distributed ML & Edge Systems', sub: '6 peer-reviewed presentations · CSE Dept.', tag: 'AI & HPC', room: 'AUD B' },
+      { time: '16:00–17:30', title: 'Lab: Modern Design Systems', sub: 'UX & Interaction Design Cohort', tag: 'Design', room: 'DESIGN LAB' }
     ],
     2: [
-      { time: '09:30 – 10:30', title: 'Quiet Interfaces & Low-Noise Software', sub: 'Prof. Henrik Lindholm · Nordic Institute', kind: 'Keynote', room: 'Convention Hall A' },
-      { time: '11:00 – 12:30', title: 'BIOCOM Special Symposium: Sustainable Ecosystems', sub: 'Biotechnology & Environmental Science', kind: 'Biology', room: 'Seminar Hall 02' },
-      { time: '14:00 – 15:30', title: 'Resilient Urban Sensing & Global Partnerships', sub: 'Dr. Mei-Ling Zhou · Tongji University', kind: 'Keynote', room: 'Convention Hall A' },
-      { time: '16:00 – 17:30', title: 'iOS Developer Program & TBI Demo Floor', sub: 'Live student prototypes & incubated startups', kind: 'Venture', room: 'Innovation Hub' },
-      { time: '19:00 – 21:30', title: 'Conference Gala Dinner', sub: 'Faculty & Industry pass holders', kind: 'Evening', room: 'Silver Jubilee Lawn' }
+      { time: '09:30–10:30', title: 'Quiet Interfaces & Low-Noise Software', sub: 'Prof. Henrik Lindholm · Nordic Institute', tag: 'Keynote', room: 'HALL A' },
+      { time: '11:00–12:30', title: 'BIOCOM Symposium: Sustainable Ecosystems', sub: 'Biotechnology & Environmental Science', tag: 'Systems', room: 'SEMINAR 02' },
+      { time: '14:00–15:30', title: 'Resilient Urban Sensing', sub: 'Dr. Mei-Ling Zhou · Tongji University', tag: 'Keynote', room: 'HALL A' },
+      { time: '16:00–17:30', title: 'iOS Dev Program & TBI Demo Floor', sub: 'Live student prototypes & startups', tag: 'Systems', room: 'INNOVATION HUB' },
+      { time: '19:00–21:30', title: 'Conference Gala Dinner', sub: 'Faculty & Industry pass holders', tag: 'General', room: 'LAWN' }
     ],
     3: [
-      { time: '09:30 – 10:30', title: 'From Published Papers to Production Architecture', sub: 'Rohan Deshmukh · Apex Cloud Systems', kind: 'Plenary', room: 'Convention Hall A' },
-      { time: '11:00 – 12:30', title: 'Paper Session 3B: Real-Time Graphics & WebGPU', sub: '5 peer-reviewed presentations', kind: 'Graphics', room: 'Auditorium B' },
-      { time: '14:00 – 15:15', title: 'Panel: Grants, Patents & Deep-Tech Incubation', sub: 'AICTE, DST-SERB & GEU TBI Mentors', kind: 'Panel', room: 'Convention Hall A' },
-      { time: '15:45 – 16:45', title: 'Best Paper Awards & Valedictory', sub: 'DICCT 2027 Program Committee', kind: 'Closing', room: 'Convention Hall A' }
+      { time: '09:30–10:30', title: 'From Papers to Production Architecture', sub: 'Rohan Deshmukh · Apex Cloud Systems', tag: 'Keynote', room: 'HALL A' },
+      { time: '11:00–12:30', title: 'Session 3B: Real-Time Graphics & WebGPU', sub: '5 peer-reviewed presentations', tag: 'Design', room: 'AUD B' },
+      { time: '14:00–15:15', title: 'Panel: Grants, Patents & Incubation', sub: 'AICTE, DST-SERB & GEU TBI Mentors', tag: 'AI & HPC', room: 'HALL A' },
+      { time: '15:45–16:45', title: 'Best Paper Awards & Valedictory', sub: 'DICCT 2027 Program Committee', tag: 'Keynote', room: 'HALL A' }
     ]
   };
 
-  /* ---------- Sticky Header ---------- */
-  const header = document.getElementById('site-header');
-  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  /* ---------- Cursor-Tracking Spotlight on Cards ---------- */
-  document.querySelectorAll('.spotlight').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  });
-
-  /* ---------- Countdown ---------- */
-  const conf = new Date('2027-04-22T09:00:00+05:30').getTime();
-  const dl = new Date('2027-02-15T23:59:59+05:30').getTime();
+  /* ---------- Live IST Clock & T-Minus Countdown ---------- */
+  const confTime = new Date('2027-04-22T09:00:00+05:30').getTime();
+  const dlTime = new Date('2027-02-15T23:59:59+05:30').getTime();
+  const clockEl = document.getElementById('ist-clock');
   const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
 
   const tick = () => {
     const now = Date.now();
-    const dlDays = Math.max(0, Math.ceil((dl - now) / 86400000));
-    document.getElementById('deadline-pill').textContent = `(${dlDays}d left)`;
+    if (clockEl) {
+      const ist = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).format(new Date(now));
+      clockEl.textContent = `IST ${ist}`;
+    }
 
-    const diff = Math.max(0, conf - now);
+    const dlDays = Math.max(0, Math.ceil((dlTime - now) / 86400000));
+    document.getElementById('dl-days').textContent = `(${dlDays}d)`;
+
+    const diff = Math.max(0, confTime - now);
     document.getElementById('cd-d').textContent = String(Math.floor(diff / 86400000));
     document.getElementById('cd-h').textContent = pad(Math.floor((diff / 3600000) % 24));
     document.getElementById('cd-m').textContent = pad(Math.floor((diff / 60000) % 60));
@@ -93,42 +90,84 @@
   tick();
   setInterval(tick, 1000);
 
-  /* ---------- Timeline Schedule ---------- */
-  const timeline = document.getElementById('timeline');
-  const dayBtns = Array.from(document.querySelectorAll('.day-btn'));
+  /* ---------- Track Accordion ---------- */
+  const trackItems = Array.from(document.querySelectorAll('[data-track-item]'));
+  trackItems.forEach((item) => {
+    const btn = item.querySelector('.track-item__trigger');
+    const panel = item.querySelector('.track-item__panel');
+    const icon = item.querySelector('.track-item__icon');
+    btn.addEventListener('click', () => {
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      trackItems.forEach((other) => {
+        other.classList.remove('is-open');
+        other.querySelector('.track-item__trigger').setAttribute('aria-expanded', 'false');
+        other.querySelector('.track-item__panel').hidden = true;
+        other.querySelector('.track-item__icon').textContent = '+';
+      });
+      if (!isOpen) {
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        panel.hidden = false;
+        icon.textContent = '−';
+      }
+    });
+  });
 
-  const renderTimeline = (day) => {
-    timeline.innerHTML = (SCHEDULE[day] || [])
+  /* ---------- Schedule Board ---------- */
+  const board = document.getElementById('board');
+  const dayTabs = Array.from(document.querySelectorAll('.day-tab'));
+  const chipBtns = Array.from(document.querySelectorAll('.chip-btn'));
+  let activeDay = 1;
+  let activeFilter = 'all';
+
+  const renderBoard = () => {
+    const rows = (SCHEDULE[activeDay] || []).filter(
+      (r) => activeFilter === 'all' || r.tag === activeFilter
+    );
+    if (!rows.length) {
+      board.innerHTML = '<div class="board-row"><div></div><div><p class="board-sub">No matching sessions on this day. Select ALL to reset.</p></div><div></div></div>';
+      return;
+    }
+    board.innerHTML = rows
       .map(
-        (item) => `
-        <article class="tl-item spotlight">
-          <div class="tl-time">${item.time}</div>
+        (r) => `
+        <article class="board-row">
+          <div class="board-time">${r.time}</div>
           <div>
-            <h3 class="tl-title">${item.title}</h3>
-            <p class="tl-sub">${item.sub}</p>
+            <h3 class="board-title">${r.title}</h3>
+            <p class="board-sub">${r.sub}</p>
           </div>
-          <div class="tl-right">
-            <span class="chip ${item.kind === 'Keynote' ? 'chip--gold' : ''}">${item.kind}</span>
-            <div>${item.room}</div>
+          <div class="board-meta">
+            <span class="board-tag ${r.tag === 'Keynote' ? 'board-tag--key' : ''}">${r.tag.toUpperCase()}</span>
+            <span class="board-room">${r.room}</span>
           </div>
         </article>`
       )
       .join('');
   };
 
-  dayBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      dayBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', String(active));
+  dayTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      activeDay = Number(tab.dataset.day);
+      dayTabs.forEach((t) => {
+        const on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', String(on));
       });
-      renderTimeline(Number(btn.dataset.day));
+      renderBoard();
     });
   });
-  renderTimeline(1);
 
-  /* ---------- Speaker Modal ---------- */
+  chipBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.filter;
+      chipBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      renderBoard();
+    });
+  });
+  renderBoard();
+
+  /* ---------- Speaker Dossier Modal ---------- */
   const spModal = document.getElementById('sp-modal');
   const spBg = document.getElementById('sp-backdrop');
   const closeSp = () => {
@@ -137,14 +176,14 @@
     document.body.style.overflow = '';
   };
 
-  document.querySelectorAll('.speaker-tile').forEach((tile) => {
-    tile.addEventListener('click', () => {
-      const s = SPEAKERS[Number(tile.dataset.idx)];
+  document.querySelectorAll('.sp-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const s = SPEAKERS[Number(card.dataset.idx)];
       if (!s) return;
       document.getElementById('sp-tag').textContent = s.tag;
       document.getElementById('sp-name').textContent = s.name;
       document.getElementById('sp-org').textContent = s.org;
-      document.getElementById('sp-talk').textContent = `“${s.talk}”`;
+      document.getElementById('sp-talk').textContent = s.talk;
       document.getElementById('sp-bio').textContent = s.bio;
       spModal.hidden = false;
       spBg.hidden = false;
@@ -154,16 +193,32 @@
   document.getElementById('sp-close').addEventListener('click', closeSp);
   spBg.addEventListener('click', closeSp);
 
-  /* ---------- Registration Drawer ---------- */
+  /* ---------- Registration Drawer + Live Badge Preview ---------- */
   const drawer = document.getElementById('drawer');
-  const drBg = document.getElementById('drawer-backdrop');
+  const drBg = document.getElementById('dr-backdrop');
   const form = document.getElementById('reg-form');
   const done = document.getElementById('reg-done');
   const err = document.getElementById('form-err');
-  const tierSel = document.getElementById('drawer-tier');
+  const inName = document.getElementById('in-name');
+  const inOrg = document.getElementById('in-org');
+  const inTier = document.getElementById('in-tier');
+  const badgeName = document.getElementById('badge-name');
+  const badgeOrg = document.getElementById('badge-org');
+  const badgeTier = document.getElementById('badge-tier');
+  const badgeCode = document.getElementById('badge-code');
+
+  const syncBadge = () => {
+    badgeName.textContent = inName.value.trim() ? inName.value.trim().toUpperCase() : 'YOUR NAME';
+    badgeOrg.textContent = inOrg.value.trim() ? inOrg.value.trim().toUpperCase() : 'INSTITUTION / ORGANIZATION';
+    badgeTier.textContent = inTier.value.toUpperCase();
+  };
+  [inName, inOrg, inTier].forEach((el) => el.addEventListener('input', syncBadge));
+  inTier.addEventListener('change', syncBadge);
 
   const openDrawer = (tier) => {
-    if (tier) tierSel.value = tier;
+    if (tier) inTier.value = tier;
+    syncBadge();
+    badgeCode.textContent = 'GEU-27-' + Math.floor(10000 + Math.random() * 90000);
     form.hidden = false;
     done.hidden = true;
     err.hidden = true;
@@ -177,10 +232,29 @@
     document.body.style.overflow = '';
   };
 
-  document.querySelectorAll('.js-open-drawer').forEach((b) => b.addEventListener('click', () => openDrawer(b.dataset.tier)));
-  document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+  document.querySelectorAll('.js-open-drawer').forEach((b) =>
+    b.addEventListener('click', () => openDrawer(b.dataset.tier))
+  );
+  document.getElementById('dr-close').addEventListener('click', closeDrawer);
   document.getElementById('done-close').addEventListener('click', closeDrawer);
   drBg.addEventListener('click', closeDrawer);
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = inName.value.trim();
+    const email = form.email.value.trim();
+    const org = inOrg.value.trim();
+    if (!name || !org || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      err.textContent = 'ERROR // Enter your name, organization, and a valid email.';
+      err.hidden = false;
+      return;
+    }
+    err.hidden = true;
+    document.getElementById('done-msg').textContent =
+      `Badge ${badgeCode.textContent} issued for ${name} (${org}). A copy is queued for ${email}.`;
+    form.hidden = true;
+    done.hidden = false;
+  });
 
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
@@ -188,36 +262,21 @@
     if (!drawer.hidden) closeDrawer();
   });
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = form.name.value.trim();
-    const email = form.email.value.trim();
-    const org = form.org.value.trim();
-    if (!name || !org || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      err.textContent = 'Please enter your name, institution, and a valid email address.';
-      err.hidden = false;
-      return;
-    }
-    document.getElementById('done-ref').textContent = 'GEU-27-' + Math.floor(10000 + Math.random() * 90000);
-    document.getElementById('done-msg').textContent = `Prepared for ${name} (${org}). A confirmation copy is queued for ${email}.`;
-    form.hidden = true;
-    done.hidden = false;
-    form.reset();
-  });
-
   /* ---------- Mobile Menu ---------- */
   const menuBtn = document.getElementById('menu-btn');
-  const mobileNav = document.getElementById('mobile-nav');
+  const mobileMenu = document.getElementById('mobile-menu');
   menuBtn.addEventListener('click', () => {
-    const open = !mobileNav.classList.contains('is-open');
-    mobileNav.classList.toggle('is-open', open);
+    const open = !mobileMenu.classList.contains('is-open');
+    mobileMenu.classList.toggle('is-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
+    mobileMenu.setAttribute('aria-hidden', String(!open));
     document.body.style.overflow = open ? 'hidden' : '';
   });
-  mobileNav.querySelectorAll('a, button').forEach((el) =>
+  mobileMenu.querySelectorAll('a, button').forEach((el) =>
     el.addEventListener('click', () => {
-      mobileNav.classList.remove('is-open');
+      mobileMenu.classList.remove('is-open');
       menuBtn.setAttribute('aria-expanded', 'false');
+      mobileMenu.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
     })
   );
