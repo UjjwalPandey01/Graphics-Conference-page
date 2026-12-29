@@ -8,31 +8,31 @@
   /* ---------- Structured Data ---------- */
   const SPEAKERS = [
     {
-      badge: 'Keynote 01 · AI & HPC',
+      badge: 'Keynote 01 · AI & Computing',
       name: 'Dr. Ananya Kulkarni',
       role: 'Director, Distributed AI Systems · Centre for AI & HPC, Dehradun',
-      talk: 'Verifiable Intelligence: Engineering Reliable Models on Constrained Compute',
+      talk: 'Verifiable Intelligence on Constrained Compute',
       bio: 'Leading high-performance computing initiatives at Graphic Era University, Dr. Kulkarni focuses on quantized inference pipelines, energy-aware clusters, and reproducible evaluation frameworks deployed across academia and industry.'
     },
     {
-      badge: 'Keynote 02 · Interaction Design',
+      badge: 'Keynote 02 · Design & Graphics',
       name: 'Prof. Henrik Lindholm',
       role: 'Chair of Computational Design · Nordic Institute of Visual Media',
-      talk: 'Quiet Interfaces: Precision Grids, Typography, and Low-Noise Software',
+      talk: 'Quiet Interfaces: Grids, Typography, and Low-Noise Software',
       bio: 'With two decades bridging editorial typography and human-computer interaction, Prof. Lindholm examines why restraint, grid discipline, and minimal motion consistently outperform decorative interface trends.'
     },
     {
       badge: 'Keynote 03 · Smart Systems',
       name: 'Dr. Mei-Ling Zhou',
       role: 'Principal Researcher · Tongji University, Shanghai',
-      talk: 'Resilient Urban Sensing: From Laboratory Prototypes to City-Scale Deployments',
+      talk: 'Resilient Urban Sensing: From Lab to City Scale',
       bio: 'Dr. Zhou collaborates with international engineering consortia to build low-power sensor networks for air-quality monitoring, transit optimization, and sustainable Himalayan and coastal ecosystems.'
     },
     {
       badge: 'Plenary · Industry',
       name: 'Rohan Deshmukh',
       role: 'VP of Platform Engineering · Apex Cloud Systems, Bengaluru',
-      talk: 'Closing the Gap Between Published Papers and Production Architecture',
+      talk: 'From Published Papers to Production Architecture',
       bio: 'A veteran systems architect overseeing multi-region cloud platforms, Rohan shares practical playbooks for turning academic prototypes and student venture ideas into fault-tolerant production products.'
     }
   ];
@@ -41,19 +41,19 @@
     1: [
       {
         time: '09:00 – 09:45',
-        title: 'Registration & Morning Coffee',
-        speaker: 'Silver Jubilee Foyer · Delegate Check-in & Badge Collection',
+        title: 'Registration & Coffee',
+        speaker: 'Silver Jubilee Foyer · Delegate Check-in',
         track: 'keynote',
         trackLabel: 'General',
         room: 'Main Atrium'
       },
       {
         time: '10:00 – 11:00',
-        title: 'Inaugural Ceremony & Presidential Address',
-        speaker: 'Prof. Dr. Kamal Ghanshala & Invited Dignitaries',
+        title: 'Inaugural Address',
+        speaker: 'Prof. Dr. Kamal Ghanshala & Invited Guests',
         track: 'keynote',
         trackLabel: 'Keynote',
-        room: 'Convention Hall A'
+        room: 'Hall A'
       },
       {
         time: '11:30 – 12:30',
@@ -61,493 +61,140 @@
         speaker: 'Dr. Ananya Kulkarni — Centre for AI & HPC',
         track: 'ai',
         trackLabel: 'AI & HPC',
-        room: 'Convention Hall A'
+        room: 'Hall A'
       },
       {
         time: '14:00 – 15:30',
-        title: 'Paper Session 1A: Distributed ML & Edge Inference',
-        speaker: 'Peer-reviewed presentations (6 papers) · Chaired by CSE Dept.',
+        title: 'Session 1A: Distributed ML & Edge Inference',
+        speaker: 'Peer-reviewed papers (6 presentations)',
         track: 'ai',
         trackLabel: 'AI & HPC',
         room: 'Auditorium B'
       },
       {
         time: '16:00 – 17:30',
-        title: 'Studio Lab: Designing Accessible Design Systems',
+        title: 'Lab: Accessible Design Systems',
         speaker: 'Department of UX & Interaction Design',
         track: 'design',
-        trackLabel: 'UX & Graphics',
-        room: 'iMac Design Lab'
+        trackLabel: 'Design',
+        room: 'Design Lab'
       }
     ],
     2: [
       {
         time: '09:30 – 10:30',
-        title: 'Quiet Interfaces: Precision Grids & Low-Noise Software',
-        speaker: 'Prof. Henrik Lindholm — Nordic Institute of Visual Media',
+        title: 'Quiet Interfaces: Grids & Low-Noise Software',
+        speaker: 'Prof. Henrik Lindholm — Nordic Institute',
         track: 'design',
         trackLabel: 'Keynote',
-        room: 'Convention Hall A'
+        room: 'Hall A'
       },
       {
         time: '11:00 – 12:30',
-        title: 'BIOCOM Special Symposium: Computational Food Ecosystems',
-        speaker: 'Department of Biotechnology & Environmental Science',
+        title: 'BIOCOM Symposium: Food Ecosystems',
+        speaker: 'Biotechnology & Environmental Science',
         track: 'bio',
         trackLabel: 'Bio & Systems',
         room: 'Seminar Hall 02'
       },
       {
         time: '14:00 – 15:30',
-        title: 'Resilient Urban Sensing & Cross-Border Research',
+        title: 'Resilient Urban Sensing',
         speaker: 'Dr. Mei-Ling Zhou — Tongji University',
         track: 'keynote',
         trackLabel: 'Keynote',
-        room: 'Convention Hall A'
+        room: 'Hall A'
       },
       {
         time: '16:00 – 17:30',
-        title: 'iOS Student Developer Program & TBI Demo Floor',
-        speaker: 'Live prototypes from incubated startups & student teams',
+        title: 'Student Prototypes & TBI Demo Floor',
+        speaker: 'Live demonstrations from campus labs',
         track: 'bio',
         trackLabel: 'Bio & Systems',
         room: 'Innovation Hub'
       },
       {
         time: '19:00 – 21:30',
-        title: 'Conference Gala Dinner & Cultural Evening',
-        speaker: 'Graphic Era Campus Courtyard (Faculty & Industry Passes)',
+        title: 'Conference Dinner',
+        speaker: 'Silver Jubilee Lawn (Faculty & Industry)',
         track: 'keynote',
-        trackLabel: 'Networking',
-        room: 'Silver Jubilee Lawn'
+        trackLabel: 'Evening',
+        room: 'Campus Courtyard'
       }
     ],
     3: [
       {
         time: '09:30 – 10:30',
-        title: 'From Published Papers to Production Architecture',
+        title: 'From Papers to Production Architecture',
         speaker: 'Rohan Deshmukh — Apex Cloud Systems',
         track: 'ai',
         trackLabel: 'Plenary',
-        room: 'Convention Hall A'
+        room: 'Hall A'
       },
       {
         time: '11:00 – 12:30',
-        title: 'Paper Session 3B: Real-Time Graphics & Creative Tooling',
-        speaker: 'Peer-reviewed presentations (5 papers)',
+        title: 'Session 3B: Real-Time Graphics',
+        speaker: 'Peer-reviewed papers (5 presentations)',
         track: 'design',
-        trackLabel: 'UX & Graphics',
+        trackLabel: 'Design',
         room: 'Auditorium B'
       },
       {
         time: '14:00 – 15:15',
-        title: 'Panel: Research Funding, Patents & Deep-Tech Incubation',
-        speaker: 'Faculty mentors from AICTE, DST-SERB & GEU TBI',
+        title: 'Panel: Funding, Patents & Incubation',
+        speaker: 'AICTE, DST-SERB & GEU TBI mentors',
         track: 'bio',
         trackLabel: 'Bio & Systems',
-        room: 'Convention Hall A'
+        room: 'Hall A'
       },
       {
         time: '15:45 – 16:45',
-        title: 'Best Paper Awards & Closing Valedictory',
+        title: 'Best Paper Awards & Closing',
         speaker: 'DICCT 2027 Program Committee',
         track: 'keynote',
         trackLabel: 'Closing',
-        room: 'Convention Hall A'
+        room: 'Hall A'
       }
     ]
   };
 
-  /* ---------- Hero Cursor-Reactive Orbital Background ---------- */
-  const heroSection = document.getElementById('top');
-  const heroLayers = Array.from(document.querySelectorAll('.hero-bg__layer'));
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (heroSection && heroLayers.length && !prefersReduced) {
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
-    let rafId = null;
-
-    const animateLayers = () => {
-      currentX += (targetX - currentX) * 0.08;
-      currentY += (targetY - currentY) * 0.08;
-
-      heroLayers.forEach((layer) => {
-        const depth = Number(layer.dataset.depth) || 0.03;
-        const tx = (currentX * depth * 100).toFixed(2);
-        const ty = (currentY * depth * 100).toFixed(2);
-        layer.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
-      });
-
-      if (Math.abs(targetX - currentX) > 0.001 || Math.abs(targetY - currentY) > 0.001) {
-        rafId = requestAnimationFrame(animateLayers);
-      } else {
-        rafId = null;
-      }
-    };
-
-    const queueAnimation = () => {
-      if (!rafId) rafId = requestAnimationFrame(animateLayers);
-    };
-
-    heroSection.addEventListener('pointermove', (e) => {
-      const rect = heroSection.getBoundingClientRect();
-      targetX = (e.clientX - rect.left) / rect.width - 0.5;
-      targetY = (e.clientY - rect.top) / rect.height - 0.5;
-      queueAnimation();
-    });
-
-    heroSection.addEventListener('pointerleave', () => {
-      targetX = 0;
-      targetY = 0;
-      queueAnimation();
-    });
-  }
-
-  /* ---------- Sticky Header ---------- */
-  const header = document.getElementById('site-header');
-  const onScroll = () => {
-    header.classList.toggle('is-scrolled', window.scrollY > 16);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  /* ---------- Active Nav Highlight ---------- */
-  const navLinks = Array.from(document.querySelectorAll('.site-nav .nav-link'));
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
-
-  if ('IntersectionObserver' in window && sections.length) {
-    const spy = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = `#${entry.target.id}`;
-          navLinks.forEach((link) => {
-            link.classList.toggle('is-active', link.getAttribute('href') === id);
-          });
-        });
-      },
-      { rootMargin: '-40% 0px -50% 0px' }
-    );
-    sections.forEach((sec) => spy.observe(sec));
-  }
-
-  /* ---------- Mobile Drawer ---------- */
-  const menuToggle = document.getElementById('menu-toggle');
-  const mobileDrawer = document.getElementById('mobile-drawer');
-
-  const setDrawer = (open) => {
-    menuToggle.setAttribute('aria-expanded', String(open));
-    mobileDrawer.setAttribute('aria-hidden', String(!open));
-    mobileDrawer.classList.toggle('is-open', open);
-    document.body.style.overflow = open ? 'hidden' : '';
-  };
-
-  menuToggle.addEventListener('click', () => {
-    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-    setDrawer(!isOpen);
-  });
-
-  mobileDrawer.querySelectorAll('a, button').forEach((el) => {
-    el.addEventListener('click', () => setDrawer(false));
-  });
-
-  /* ---------- One-Shot Scroll Reveal ---------- */
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const revealObs = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.12 }
-    );
-    reveals.forEach((el) => revealObs.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add('is-visible'));
-  }
-
-  /* ---------- Countdown Timer ---------- */
-  const targetDate = new Date('2027-04-22T09:00:00+05:30').getTime();
-  const paperDeadline = new Date('2027-02-15T23:59:59+05:30').getTime();
-  const cdDays = document.getElementById('cd-days');
-  const cdHours = document.getElementById('cd-hours');
-  const cdMins = document.getElementById('cd-mins');
-  const cdSecs = document.getElementById('cd-secs');
-  const cdDeadlineDays = document.getElementById('cd-deadline-days');
-
-  const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
-
-  const updateCountdown = () => {
-    const now = Date.now();
-    if (cdDeadlineDays) {
-      const deadlineDiff = paperDeadline - now;
-      cdDeadlineDays.textContent = deadlineDiff > 0 ? String(Math.ceil(deadlineDiff / (1000 * 60 * 60 * 24))) : '0';
-    }
-    const diff = targetDate - now;
-    if (diff <= 0) {
-      cdDays.textContent = '00';
-      cdHours.textContent = '00';
-      cdMins.textContent = '00';
-      cdSecs.textContent = '00';
-      return;
-    }
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const mins = Math.floor((diff / (1000 * 60)) % 60);
-    const secs = Math.floor((diff / 1000) % 60);
-    cdDays.textContent = String(days);
-    cdHours.textContent = pad(hours);
-    cdMins.textContent = pad(mins);
-    cdSecs.textContent = pad(secs);
-  };
-
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-
-  /* ---------- Interactive Schedule Filtering ---------- */
-  const scheduleList = document.getElementById('schedule-list');
-  const dayButtons = Array.from(document.querySelectorAll('.tab-btn'));
-  const trackButtons = Array.from(document.querySelectorAll('.filter-pill[data-track]'));
-
-  let activeDay = 1;
-  let activeTrack = 'all';
-
-  const renderSchedule = () => {
-    const items = (SCHEDULE[activeDay] || []).filter(
-      (item) => activeTrack === 'all' || item.track === activeTrack
-    );
-
-    if (!items.length) {
-      scheduleList.innerHTML =
-        '<div class="schedule-empty">No sessions match this track filter on Day ' +
-        activeDay +
-        '. Select <strong>All Sessions</strong> to view the full day.</div>';
-      return;
-    }
-
-    scheduleList.innerHTML = items
-      .map(
-        (item) => `
-        <article class="schedule-row">
-          <div class="schedule-row__time">${item.time}</div>
-          <div>
-            <h3 class="schedule-row__title">${item.title}</h3>
-            <p class="schedule-row__speaker">${item.speaker}</p>
-          </div>
-          <div class="schedule-row__meta">
-            <span class="track-chip ${item.track === 'keynote' ? 'track-chip--keynote' : ''}">${item.trackLabel}</span>
-            <span class="schedule-row__room">${item.room}</span>
-          </div>
-        </article>`
-      )
-      .join('');
-  };
-
-  dayButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeDay = Number(btn.dataset.day);
-      dayButtons.forEach((b) => {
-        const selected = b === btn;
-        b.classList.toggle('is-active', selected);
-        b.setAttribute('aria-selected', String(selected));
-      });
-      renderSchedule();
-    });
-  });
-
-  trackButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeTrack = btn.dataset.track;
-      trackButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
-      renderSchedule();
-    });
-  });
-
-  renderSchedule();
-
-  /* ---------- Modal Helpers ---------- */
-  const openModal = (modalEl) => {
-    modalEl.hidden = false;
-    document.body.style.overflow = 'hidden';
-    const closeBtn = modalEl.querySelector('.modal__close');
-    if (closeBtn) closeBtn.focus();
-  };
-
-  const closeModal = (modalEl) => {
-    modalEl.hidden = true;
-    document.body.style.overflow = '';
-  };
-
-  document.querySelectorAll('[data-close-modal]').forEach((el) => {
-    el.addEventListener('click', () => {
-      const target = document.getElementById(el.dataset.closeModal);
-      if (target) closeModal(target);
-    });
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    document.querySelectorAll('.modal:not([hidden])').forEach(closeModal);
-    if (mobileDrawer.classList.contains('is-open')) setDrawer(false);
-  });
-
-  /* ---------- Speaker Abstract Modal ---------- */
-  const speakerModal = document.getElementById('speaker-modal');
-  const spBadge = document.getElementById('speaker-modal-badge');
-  const spName = document.getElementById('speaker-modal-name');
-  const spRole = document.getElementById('speaker-modal-role');
-  const spTalk = document.getElementById('speaker-modal-talk');
-  const spBio = document.getElementById('speaker-modal-bio');
-
-  document.querySelectorAll('.speaker-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      const sp = SPEAKERS[Number(card.dataset.speaker)];
-      if (!sp) return;
-      spBadge.textContent = sp.badge;
-      spName.textContent = sp.name;
-      spRole.textContent = sp.role;
-      spTalk.textContent = sp.talk;
-      spBio.textContent = sp.bio;
-      openModal(speakerModal);
-    });
-  });
-
-  /* ---------- Registration Modal & Validation ---------- */
-  const registerModal = document.getElementById('register-modal');
-  const regFormView = document.getElementById('register-form-view');
-  const regSuccessView = document.getElementById('register-success-view');
-  const regForm = document.getElementById('register-form');
-  const regTierSelect = document.getElementById('reg-tier');
-  const regError = document.getElementById('reg-error');
-
-  document.querySelectorAll('.js-open-register').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const tier = btn.dataset.tier;
-      if (tier && regTierSelect) regTierSelect.value = tier;
-      regFormView.hidden = false;
-      regSuccessView.hidden = true;
-      regError.hidden = true;
-      openModal(registerModal);
-    });
-  });
-
-  regForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = regForm.name.value.trim();
-    const email = regForm.email.value.trim();
-    const org = regForm.org.value.trim();
-    const tier = regForm.tier.value;
-    const track = regForm.track.value;
-
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    if (!name || !org || !emailOk) {
-      regError.textContent = 'Please enter your full name, institution, and a valid email address.';
-      regError.hidden = false;
-      return;
-    }
-
-    regError.hidden = true;
-    const refId = 'GEU-27-' + Math.floor(10000 + Math.random() * 90000);
-    document.getElementById('reg-ref-id').textContent = refId;
-    document.getElementById('reg-out-name').textContent = `${name} (${org})`;
-    document.getElementById('reg-out-tier').textContent = tier;
-    document.getElementById('reg-out-track').textContent = track;
-    document.getElementById('reg-success-text').textContent =
-      `A provisional registration confirmation has been prepared for ${email}. Present this reference ID at the Silver Jubilee Convention Centre desk.`;
-
-    regFormView.hidden = true;
-    regSuccessView.hidden = false;
-    regForm.reset();
-  });
-
-  /* ---------- Announcement Bar Dismiss ---------- */
-  const noticeBar = document.getElementById('notice-bar');
-  const noticeClose = document.getElementById('notice-close');
-  if (noticeBar && noticeClose) {
-    noticeClose.addEventListener('click', () => {
-      noticeBar.hidden = true;
-      document.body.classList.add('notice-dismissed');
-    });
-  }
-
-  /* ---------- Dual-Audience Segmented Switcher (Dribbble) ---------- */
   const AUDIENCE_PATHWAYS = {
     attendee: [
       {
-        num: '1',
-        title: 'Choose Your Delegate Pass',
-        desc: 'Student, Academic or Industry, with full 3-day entry.'
+        num: '01',
+        title: 'Choose a Pass',
+        desc: 'Select Student, Academic, or Industry registration with full 3-day entry.'
       },
       {
-        num: '2',
-        title: 'Bookmark Lab & Keynote Slots',
-        desc: 'Filter the schedule by track.'
+        num: '02',
+        title: 'Plan Sessions',
+        desc: 'Filter the schedule by day and track to bookmark keynotes and labs.'
       },
       {
-        num: '3',
-        title: 'Check In at Clement Town',
+        num: '03',
+        title: 'Check In',
         desc: 'Collect your badge at Silver Jubilee Convention Centre on 22 April.'
       }
     ],
     author: [
       {
-        num: '1',
-        title: 'Pick a Research Track',
-        desc: 'Align your paper with one of our four peer-reviewed tracks.'
+        num: '01',
+        title: 'Select a Track',
+        desc: 'Match your manuscript to one of the four peer-reviewed tracks.'
       },
       {
-        num: '2',
-        title: 'Submit by 15 February 2027',
-        desc: 'Double-blind review by our international faculty committee.'
+        num: '02',
+        title: 'Submit by 15 Feb 2027',
+        desc: 'All manuscripts undergo double-blind review by the committee.'
       },
       {
-        num: '3',
+        num: '03',
         title: 'Present & Publish',
         desc: 'Present on campus and appear in the indexed DICCT proceedings.'
       }
     ]
   };
 
-  const audienceContent = document.getElementById('audience-content');
-  const segmentedBtns = Array.from(document.querySelectorAll('.segmented__btn'));
-
-  const renderAudience = (role) => {
-    const steps = AUDIENCE_PATHWAYS[role] || AUDIENCE_PATHWAYS.attendee;
-    audienceContent.innerHTML = steps
-      .map(
-        (step) => `
-        <div class="pathway-card">
-          <span class="pathway-card__num">${step.num}</span>
-          <h3 class="pathway-card__title">${step.title}</h3>
-          <p class="pathway-card__desc">${step.desc}</p>
-        </div>`
-      )
-      .join('');
-  };
-
-  if (audienceContent && segmentedBtns.length) {
-    segmentedBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        segmentedBtns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
-        renderAudience(btn.dataset.role);
-      });
-    });
-    renderAudience('attendee');
-  }
-
-  /* ---------- Proceedings Archive Index (Awwwards + Dribbble) ---------- */
   const ARCHIVE_ITEMS = [
     {
       code: 'DICCT-26-014',
@@ -560,12 +207,12 @@
     },
     {
       code: 'DICCT-26-029',
-      title: 'Swiss Grid Discipline in Dense Telemetry & Academic Dashboards',
+      title: 'Grid Discipline in Dense Telemetry & Academic Dashboards',
       author: 'N. Joshi, Prof. R. Mehra',
       dept: 'UX & Interaction Design',
       track: 'UX & Graphics',
       badge: 'Studio Award',
-      summary: 'Compares comprehension speed and error rates between high-density typographic layouts and card-heavy dashboards across 120 university lab operators, demonstrating faster visual scanning under hairline-grid systems.'
+      summary: 'Compares comprehension speed and error rates between high-density typographic layouts and card-heavy dashboards across 120 university lab operators, demonstrating faster scanning under hairline-grid systems.'
     },
     {
       code: 'BIOCOM-26-007',
@@ -623,6 +270,269 @@
     }
   ];
 
+  /* ---------- Sticky Header ---------- */
+  const header = document.getElementById('site-header');
+  const onScroll = () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 12);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Active Nav Highlight ---------- */
+  const navLinks = Array.from(document.querySelectorAll('.site-nav .nav-link'));
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && sections.length) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = `#${entry.target.id}`;
+          navLinks.forEach((link) => {
+            link.classList.toggle('is-active', link.getAttribute('href') === id);
+          });
+        });
+      },
+      { rootMargin: '-40% 0px -50% 0px' }
+    );
+    sections.forEach((sec) => spy.observe(sec));
+  }
+
+  /* ---------- Mobile Drawer ---------- */
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+
+  const setDrawer = (open) => {
+    menuToggle.setAttribute('aria-expanded', String(open));
+    mobileDrawer.setAttribute('aria-hidden', String(!open));
+    mobileDrawer.classList.toggle('is-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+
+  menuToggle.addEventListener('click', () => {
+    setDrawer(menuToggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  mobileDrawer.querySelectorAll('a, button').forEach((el) => {
+    el.addEventListener('click', () => setDrawer(false));
+  });
+
+  /* ---------- Countdown Timer ---------- */
+  const targetDate = new Date('2027-04-22T09:00:00+05:30').getTime();
+  const paperDeadline = new Date('2027-02-15T23:59:59+05:30').getTime();
+  const cdDays = document.getElementById('cd-days');
+  const cdHours = document.getElementById('cd-hours');
+  const cdMins = document.getElementById('cd-mins');
+  const cdSecs = document.getElementById('cd-secs');
+  const cdDeadlineDays = document.getElementById('cd-deadline-days');
+
+  const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+
+  const updateCountdown = () => {
+    const now = Date.now();
+    if (cdDeadlineDays) {
+      const deadlineDiff = paperDeadline - now;
+      cdDeadlineDays.textContent = deadlineDiff > 0 ? String(Math.ceil(deadlineDiff / 86400000)) : '0';
+    }
+    const diff = targetDate - now;
+    if (diff <= 0) {
+      cdDays.textContent = '00';
+      cdHours.textContent = '00';
+      cdMins.textContent = '00';
+      cdSecs.textContent = '00';
+      return;
+    }
+    cdDays.textContent = String(Math.floor(diff / 86400000));
+    cdHours.textContent = pad(Math.floor((diff / 3600000) % 24));
+    cdMins.textContent = pad(Math.floor((diff / 60000) % 60));
+    cdSecs.textContent = pad(Math.floor((diff / 1000) % 60));
+  };
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* ---------- Role Switcher ---------- */
+  const audienceContent = document.getElementById('audience-content');
+  const segmentedBtns = Array.from(document.querySelectorAll('.segmented__btn'));
+
+  const renderAudience = (role) => {
+    const steps = AUDIENCE_PATHWAYS[role] || AUDIENCE_PATHWAYS.attendee;
+    audienceContent.innerHTML = steps
+      .map(
+        (step) => `
+        <div class="pathway-card">
+          <span class="pathway-card__num">${step.num}</span>
+          <h3 class="pathway-card__title">${step.title}</h3>
+          <p class="pathway-card__desc">${step.desc}</p>
+        </div>`
+      )
+      .join('');
+  };
+
+  if (audienceContent && segmentedBtns.length) {
+    segmentedBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        segmentedBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        renderAudience(btn.dataset.role);
+      });
+    });
+    renderAudience('attendee');
+  }
+
+  /* ---------- Schedule Filtering ---------- */
+  const scheduleList = document.getElementById('schedule-list');
+  const dayButtons = Array.from(document.querySelectorAll('.tab-btn'));
+  const trackButtons = Array.from(document.querySelectorAll('.filter-btn[data-track]'));
+
+  let activeDay = 1;
+  let activeTrack = 'all';
+
+  const renderSchedule = () => {
+    const items = (SCHEDULE[activeDay] || []).filter(
+      (item) => activeTrack === 'all' || item.track === activeTrack
+    );
+
+    if (!items.length) {
+      scheduleList.innerHTML =
+        `<div class="schedule-empty">No sessions match this filter on Day ${activeDay}. Select <strong>All</strong> to view the full day.</div>`;
+      return;
+    }
+
+    scheduleList.innerHTML = items
+      .map(
+        (item) => `
+        <article class="schedule-row">
+          <div class="schedule-row__time">${item.time}</div>
+          <div>
+            <h3 class="schedule-row__title">${item.title}</h3>
+            <p class="schedule-row__speaker">${item.speaker}</p>
+          </div>
+          <div class="schedule-row__meta">
+            <span class="meta-tag ${item.track === 'keynote' ? 'meta-tag--gold' : ''}">${item.trackLabel}</span>
+            <span class="schedule-row__room">${item.room}</span>
+          </div>
+        </article>`
+      )
+      .join('');
+  };
+
+  dayButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeDay = Number(btn.dataset.day);
+      dayButtons.forEach((b) => {
+        const selected = b === btn;
+        b.classList.toggle('is-active', selected);
+        b.setAttribute('aria-selected', String(selected));
+      });
+      renderSchedule();
+    });
+  });
+
+  trackButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeTrack = btn.dataset.track;
+      trackButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
+      renderSchedule();
+    });
+  });
+
+  renderSchedule();
+
+  /* ---------- Modal Helpers ---------- */
+  const openModal = (modalEl) => {
+    modalEl.hidden = false;
+    document.body.style.overflow = 'hidden';
+    const closeBtn = modalEl.querySelector('.modal__close');
+    if (closeBtn) closeBtn.focus();
+  };
+
+  const closeModal = (modalEl) => {
+    modalEl.hidden = true;
+    document.body.style.overflow = '';
+  };
+
+  document.querySelectorAll('[data-close-modal]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const target = document.getElementById(el.dataset.closeModal);
+      if (target) closeModal(target);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('.modal:not([hidden])').forEach(closeModal);
+    if (mobileDrawer.classList.contains('is-open')) setDrawer(false);
+  });
+
+  /* ---------- Speaker Modal ---------- */
+  const speakerModal = document.getElementById('speaker-modal');
+  document.querySelectorAll('.speaker-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const sp = SPEAKERS[Number(card.dataset.speaker)];
+      if (!sp) return;
+      document.getElementById('speaker-modal-badge').textContent = sp.badge;
+      document.getElementById('speaker-modal-name').textContent = sp.name;
+      document.getElementById('speaker-modal-role').textContent = sp.role;
+      document.getElementById('speaker-modal-talk').textContent = sp.talk;
+      document.getElementById('speaker-modal-bio').textContent = sp.bio;
+      openModal(speakerModal);
+    });
+  });
+
+  /* ---------- Registration Modal ---------- */
+  const registerModal = document.getElementById('register-modal');
+  const regFormView = document.getElementById('register-form-view');
+  const regSuccessView = document.getElementById('register-success-view');
+  const regForm = document.getElementById('register-form');
+  const regTierSelect = document.getElementById('reg-tier');
+  const regError = document.getElementById('reg-error');
+
+  document.querySelectorAll('.js-open-register').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.tier && regTierSelect) regTierSelect.value = btn.dataset.tier;
+      regFormView.hidden = false;
+      regSuccessView.hidden = true;
+      regError.hidden = true;
+      openModal(registerModal);
+    });
+  });
+
+  regForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = regForm.name.value.trim();
+    const email = regForm.email.value.trim();
+    const org = regForm.org.value.trim();
+    const tier = regForm.tier.value;
+    const track = regForm.track.value;
+
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!name || !org || !emailOk) {
+      regError.textContent = 'Please enter your full name, institution, and a valid email address.';
+      regError.hidden = false;
+      return;
+    }
+
+    regError.hidden = true;
+    const refId = 'GEU-27-' + Math.floor(10000 + Math.random() * 90000);
+    document.getElementById('reg-ref-id').textContent = refId;
+    document.getElementById('reg-out-name').textContent = `${name} (${org})`;
+    document.getElementById('reg-out-tier').textContent = tier;
+    document.getElementById('reg-out-track').textContent = track;
+    document.getElementById('reg-success-text').textContent =
+      `A provisional confirmation has been prepared for ${email}. Present this reference ID at the Silver Jubilee Convention Centre desk.`;
+
+    regFormView.hidden = true;
+    regSuccessView.hidden = false;
+    regForm.reset();
+  });
+
+  /* ---------- Proceedings Archive ---------- */
   const archiveTbody = document.getElementById('archive-tbody');
   const archiveCount = document.getElementById('archive-count');
   const archiveSearch = document.getElementById('archive-search');
@@ -655,7 +565,7 @@
 
     if (!filtered.length) {
       archiveTbody.innerHTML =
-        '<tr><td colspan="5" class="schedule-empty">No archived entries match your current filter or search.</td></tr>';
+        '<tr><td colspan="5" class="schedule-empty">No archived entries match your search.</td></tr>';
       return;
     }
 
@@ -671,16 +581,10 @@
             <span class="archive-row__author">${item.author}</span>
             <span class="archive-row__dept">${item.dept}</span>
           </td>
-          <td><span class="micro-badge">${item.track}</span></td>
-          <td><span class="micro-badge ${item.badge === 'Best Paper' ? 'micro-badge--gold' : ''}">${item.badge}</span></td>
+          <td><span class="meta-tag">${item.track}</span></td>
+          <td><span class="meta-tag ${item.badge === 'Best Paper' ? 'meta-tag--gold' : ''}">${item.badge}</span></td>
           <td class="text-right">
-            <button type="button" class="archive-view-btn" data-archive-code="${item.code}">
-              <span>Abstract</span>
-              <svg class="archive-view-btn__icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </button>
+            <button type="button" class="archive-view-btn" data-archive-code="${item.code}">Abstract &nearr;</button>
           </td>
         </tr>`
       )
@@ -717,36 +621,6 @@
   }
 
   renderArchive();
-
-  /* ---------- Sticky Floating Bottom Jump Dock (Awwwards) ---------- */
-  const floatingDock = document.getElementById('floating-dock');
-  const dockLinks = Array.from(document.querySelectorAll('.dock-link'));
-
-  const toggleDock = () => {
-    if (!floatingDock) return;
-    floatingDock.classList.toggle('is-visible', window.scrollY > 420);
-  };
-  window.addEventListener('scroll', toggleDock, { passive: true });
-  toggleDock();
-
-  if ('IntersectionObserver' in window && dockLinks.length) {
-    const dockSections = dockLinks
-      .map((l) => document.querySelector(l.getAttribute('href')))
-      .filter(Boolean);
-    const dockSpy = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = `#${entry.target.id}`;
-          dockLinks.forEach((link) => {
-            link.classList.toggle('is-active', link.getAttribute('href') === id);
-          });
-        });
-      },
-      { rootMargin: '-40% 0px -50% 0px' }
-    );
-    dockSections.forEach((sec) => dockSpy.observe(sec));
-  }
 
   /* ---------- FAQ Accordion ---------- */
   document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
