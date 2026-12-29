@@ -158,52 +158,225 @@
     ]
   };
 
-  /* ---------- Hero Cursor-Reactive Orbital Background ---------- */
+  /* ---------- Hero Cursor-Reactive Light Canvas & Parallax ---------- */
   const heroSection = document.getElementById('top');
+  const heroGrid = heroSection ? heroSection.querySelector('.hero__grid') : null;
+  const heroBg = heroSection ? heroSection.querySelector('.hero-bg') : null;
   const heroLayers = Array.from(document.querySelectorAll('.hero-bg__layer'));
+  const heroAuroras = Array.from(document.querySelectorAll('.hero-bg__aurora'));
+  const cursorGlow = document.getElementById('hero-cursor-glow');
+  const heroCanvas = document.getElementById('hero-canvas');
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (heroSection && heroLayers.length && !prefersReduced) {
+  if (heroSection && heroBg) {
     let targetX = 0;
     let targetY = 0;
     let currentX = 0;
     let currentY = 0;
-    let rafId = null;
+    let pointerActive = false;
+    let pointerBgX = 0;
+    let pointerBgY = 0;
+    let smoothBgX = 0;
+    let smoothBgY = 0;
 
-    const animateLayers = () => {
-      currentX += (targetX - currentX) * 0.08;
-      currentY += (targetY - currentY) * 0.08;
+    // Interactive constellation mesh on <canvas>
+    let ctx = null;
+    let canvasW = 0;
+    let canvasH = 0;
+    let particles = [];
 
-      heroLayers.forEach((layer) => {
-        const depth = Number(layer.dataset.depth) || 0.03;
-        const tx = (currentX * depth * 100).toFixed(2);
-        const ty = (currentY * depth * 100).toFixed(2);
-        layer.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+    const createParticles = () => {
+      const count = Math.min(78, Math.max(40, Math.round((canvasW * canvasH) / 16500)));
+      const palette = [
+        { rgb: '40, 40, 150', r: 2.6 },   // GEU blue
+        { rgb: '102, 118, 224', r: 3.1 }, // Soft indigo
+        { rgb: '229, 174, 48', r: 3.2 },  // Warm gold
+        { rgb: '64, 175, 194', r: 2.8 }   // Soft cyan
+      ];
+      particles = Array.from({ length: count }, (_, i) => {
+        const swatch = palette[i % palette.length];
+        return {
+          x: Math.random() * canvasW,
+          y: Math.random() * canvasH,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: (Math.random() - 0.5) * 0.5,
+          baseR: swatch.r + Math.random() * 1.4,
+          rgb: swatch.rgb,
+          alpha: 0.48 + Math.random() * 0.34
+        };
       });
+    };
 
-      if (Math.abs(targetX - currentX) > 0.001 || Math.abs(targetY - currentY) > 0.001) {
-        rafId = requestAnimationFrame(animateLayers);
-      } else {
-        rafId = null;
+    const resizeCanvas = () => {
+      if (!heroCanvas) return;
+      const rect = heroBg.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvasW = rect.width;
+      canvasH = rect.height;
+      heroCanvas.width = Math.max(1, Math.floor(canvasW * dpr));
+      heroCanvas.height = Math.max(1, Math.floor(canvasH * dpr));
+      ctx = heroCanvas.getContext('2d');
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!particles.length) createParticles();
+    };
+
+    const drawCanvas = () => {
+      if (!ctx || !canvasW || !canvasH) return;
+      ctx.clearRect(0, 0, canvasW, canvasH);
+
+      const linkDist = 172;
+      const cursorDist = 235;
+
+      // Subtle glowing halo ring around cursor position
+      if (pointerActive && !prefersReduced) {
+        ctx.strokeStyle = 'rgba(229, 174, 48, 0.26)';
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.arc(smoothBgX, smoothBgY, 26, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(255, 203, 5, 0.22)';
+        ctx.beginPath();
+        ctx.arc(smoothBgX, smoothBgY, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        if (!prefersReduced) {
+          p.x += p.vx;
+          p.y += p.vy;
+
+          // Noticeable magnetic drift around cursor
+          if (pointerActive) {
+            const dx = p.x - smoothBgX;
+            const dy = p.y - smoothBgY;
+            const d = Math.hypot(dx, dy);
+            if (d > 1 && d < cursorDist) {
+              const force = ((cursorDist - d) / cursorDist) * 0.14;
+              p.x += (dx / d) * force * 8.5;
+              p.y += (dy / d) * force * 8.5;
+            }
+          }
+
+          if (p.x < -12) p.x = canvasW + 12;
+          if (p.x > canvasW + 12) p.x = -12;
+          if (p.y < -12) p.y = canvasH + 12;
+          if (p.y > canvasH + 12) p.y = -12;
+        }
+
+        // Connect neighboring particles
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < linkDist) {
+            const opacity = (1 - dist / linkDist) * 0.28;
+            ctx.strokeStyle = `rgba(68, 78, 168, ${opacity.toFixed(3)})`;
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+
+        // Luminous warm gold thread from particle to cursor
+        if (pointerActive && !prefersReduced) {
+          const cdx = p.x - smoothBgX;
+          const cdy = p.y - smoothBgY;
+          const cdist = Math.hypot(cdx, cdy);
+          if (cdist < cursorDist) {
+            const opacity = (1 - cdist / cursorDist) * 0.56;
+            ctx.strokeStyle = `rgba(229, 174, 48, ${opacity.toFixed(3)})`;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(smoothBgX, smoothBgY);
+            ctx.stroke();
+          }
+        }
+
+        // Soft outer halo + crisp core dot
+        ctx.fillStyle = `rgba(${p.rgb}, ${(p.alpha * 0.28).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.baseR * 3.1, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = `rgba(${p.rgb}, ${p.alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.baseR, 0, Math.PI * 2);
+        ctx.fill();
       }
     };
 
-    const queueAnimation = () => {
-      if (!rafId) rafId = requestAnimationFrame(animateLayers);
-    };
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
 
-    heroSection.addEventListener('pointermove', (e) => {
-      const rect = heroSection.getBoundingClientRect();
-      targetX = (e.clientX - rect.left) / rect.width - 0.5;
-      targetY = (e.clientY - rect.top) / rect.height - 0.5;
-      queueAnimation();
-    });
+    if (prefersReduced) {
+      drawCanvas();
+    } else {
+      const renderLoop = () => {
+        currentX += (targetX - currentX) * 0.08;
+        currentY += (targetY - currentY) * 0.08;
+        smoothBgX += (pointerBgX - smoothBgX) * 0.1;
+        smoothBgY += (pointerBgY - smoothBgY) * 0.1;
 
-    heroSection.addEventListener('pointerleave', () => {
-      targetX = 0;
-      targetY = 0;
-      queueAnimation();
-    });
+        heroLayers.forEach((layer) => {
+          const depth = Number(layer.dataset.depth) || 0.06;
+          const tx = (currentX * depth * 320).toFixed(2);
+          const ty = (currentY * depth * 320).toFixed(2);
+          layer.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+        });
+
+        heroAuroras.forEach((orb, idx) => {
+          const factor = (idx + 1) * 48;
+          const dir = idx % 2 === 0 ? 1 : -1;
+          orb.style.transform = `translate3d(${(currentX * factor * dir).toFixed(2)}px, ${(currentY * factor * dir).toFixed(2)}px, 0)`;
+        });
+
+        if (cursorGlow && pointerActive) {
+          cursorGlow.style.transform = `translate3d(${smoothBgX.toFixed(2)}px, ${smoothBgY.toFixed(2)}px, 0)`;
+        }
+
+        drawCanvas();
+        requestAnimationFrame(renderLoop);
+      };
+
+      requestAnimationFrame(renderLoop);
+
+      heroSection.addEventListener('pointermove', (e) => {
+        const sRect = heroSection.getBoundingClientRect();
+        targetX = (e.clientX - sRect.left) / sRect.width - 0.5;
+        targetY = (e.clientY - sRect.top) / sRect.height - 0.5;
+
+        const bRect = heroBg.getBoundingClientRect();
+        pointerBgX = e.clientX - bRect.left;
+        pointerBgY = e.clientY - bRect.top;
+
+        if (!pointerActive) {
+          smoothBgX = pointerBgX;
+          smoothBgY = pointerBgY;
+          pointerActive = true;
+          if (cursorGlow) cursorGlow.style.opacity = '1';
+        }
+
+        if (heroGrid) {
+          const gRect = heroGrid.getBoundingClientRect();
+          heroGrid.style.setProperty('--mx', `${(e.clientX - gRect.left).toFixed(1)}px`);
+          heroGrid.style.setProperty('--my', `${(e.clientY - gRect.top).toFixed(1)}px`);
+        }
+      });
+
+      heroSection.addEventListener('pointerleave', () => {
+        targetX = 0;
+        targetY = 0;
+        pointerActive = false;
+        if (cursorGlow) cursorGlow.style.opacity = '0';
+      });
+    }
   }
 
   /* ---------- Sticky Header ---------- */

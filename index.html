@@ -106,9 +106,16 @@
   <main id="main-content">
     <!-- 01. HERO (Light Editorial Canvas + Cursor-Reactive Orbital Network + Dossier Card) -->
     <section class="hero hero--light" id="top">
-      <!-- Interactive Cursor-Reactive Background SVG Layers -->
+      <!-- Interactive Cursor-Reactive Background Layers -->
       <div class="hero-bg" aria-hidden="true">
-        <svg class="hero-bg__layer" data-depth="0.025" viewBox="0 0 1440 680" fill="none" preserveAspectRatio="xMidYMid slice">
+        <div class="hero-bg__grid"></div>
+        <div class="hero-bg__aurora hero-bg__aurora--1"></div>
+        <div class="hero-bg__aurora hero-bg__aurora--2"></div>
+        <div class="hero-bg__aurora hero-bg__aurora--3"></div>
+        <div class="hero-bg__cursor-glow" id="hero-cursor-glow"></div>
+        <canvas class="hero-bg__canvas" id="hero-canvas"></canvas>
+
+        <svg class="hero-bg__layer" data-depth="0.06" viewBox="0 0 1440 680" fill="none" preserveAspectRatio="xMidYMid slice">
           <defs>
             <radialGradient id="glow-gold" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
@@ -138,7 +145,7 @@
           </g>
         </svg>
 
-        <svg class="hero-bg__layer" data-depth="0.055" viewBox="0 0 1440 680" fill="none" preserveAspectRatio="xMidYMid slice">
+        <svg class="hero-bg__layer" data-depth="0.14" viewBox="0 0 1440 680" fill="none" preserveAspectRatio="xMidYMid slice">
           <!-- Glowing golden nodes -->
           <circle cx="872" cy="312" r="34" fill="url(#glow-gold)"/>
           <circle cx="872" cy="312" r="7" fill="#FFFFFF" stroke="#E5B654" stroke-width="1.5"/>
