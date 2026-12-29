@@ -3,530 +3,443 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DICCT '27 — Dehradun | Computing &amp; Creative Tech</title>
-  <meta name="description" content="International Conference on Deep Intelligence, Computing &amp; Creative Technologies — 22–24 April 2027, Graphic Era University, Dehradun.">
-  <meta name="theme-color" content="#0B0B0C">
+  <title>DICCT 2027 — Graphic Era University, Dehradun</title>
+  <meta name="description" content="International Conference on Deep Intelligence, Computing &amp; Creative Technologies — 22–24 April 2027, Graphic Era (Deemed to be University), Dehradun.">
+  <meta name="theme-color" content="#14144B">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Top Utility Bar -->
-  <header class="topbar" id="topbar">
-    <a href="#top" class="topbar__brand">
-      <span class="signal-dot" aria-hidden="true"></span>
-      <span>DICCT&nbsp;'27</span>
-      <span class="topbar__sep">/</span>
-      <span class="mono-dim">GEU&nbsp;DEHRADUN</span>
-    </a>
+  <!-- Top Navigation (Always on top) -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand__mark" aria-hidden="true">GE</span>
+        <span class="brand__text">
+          <strong>DICCT 2027</strong>
+          <small>Graphic Era University</small>
+        </span>
+      </a>
 
-    <nav class="topbar__nav" aria-label="Primary navigation">
-      <a href="#manifesto">01 Manifesto</a>
-      <a href="#tracks">02 Tracks</a>
-      <a href="#speakers">03 Speakers</a>
-      <a href="#schedule">04 Program</a>
-      <a href="#passes">05 Passes</a>
-      <a href="#venue">06 Venue</a>
-    </nav>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="#overview">Overview</a>
+        <a href="#program">Program</a>
+        <a href="#speakers">Speakers</a>
+        <a href="#tracks">Tracks</a>
+        <a href="#passes">Passes</a>
+        <a href="#venue">Venue</a>
+      </nav>
 
-    <div class="topbar__right">
-      <span class="live-clock" id="ist-clock" aria-label="Current Dehradun IST time">IST --:--:--</span>
-      <button type="button" class="btn btn--signal btn--sm js-open-drawer" data-tier="Faculty / Academic">Get Pass</button>
-      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-label="Toggle menu">
-        <span></span><span></span>
-      </button>
+      <div class="header-actions">
+        <button type="button" class="btn btn--primary btn--sm js-open-drawer" data-tier="Faculty / Academic">Register</button>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-label="Toggle menu">
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Mobile Drawer -->
-  <nav class="mobile-menu" id="mobile-menu" aria-hidden="true">
-    <a href="#manifesto"><span>01</span>Manifesto</a>
-    <a href="#tracks"><span>02</span>Tracks</a>
-    <a href="#speakers"><span>03</span>Speakers</a>
-    <a href="#schedule"><span>04</span>Program</a>
-    <a href="#passes"><span>05</span>Passes</a>
-    <a href="#venue"><span>06</span>Venue</a>
-    <button type="button" class="btn btn--signal btn--full js-open-drawer" data-tier="Faculty / Academic">Get Pass &rarr;</button>
+  <!-- Mobile Dropdown Menu -->
+  <nav class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <a href="#overview">Overview</a>
+    <a href="#program">Program</a>
+    <a href="#speakers">Speakers</a>
+    <a href="#tracks">Tracks</a>
+    <a href="#passes">Passes</a>
+    <a href="#venue">Venue</a>
+    <button type="button" class="btn btn--primary btn--full js-open-drawer" data-tier="Faculty / Academic">Register</button>
   </nav>
 
   <main id="main">
-    <!-- 01. EXHIBITION POSTER HERO -->
+    <!-- 01. HERO -->
     <section class="hero" id="top">
-      <div class="hero__top-meta">
-        <span>ED. 04 // INTERNATIONAL SYMPOSIUM</span>
-        <span>30.2686° N, 77.9949° E</span>
-        <span>NAAC A+ &middot; NIRF 48</span>
-      </div>
+      <div class="hero__stage">
+        <img
+          class="hero__bg"
+          src="https://images.pexels.com/photos/276175/pexels-photo-276175.jpeg?auto=compress&cs=tinysrgb&w=1600"
+          alt="University lecture hall auditorium"
+          loading="eager"
+        >
+        <div class="hero__scrim" aria-hidden="true"></div>
 
-      <div class="hero__grid">
-        <div class="hero__left">
-          <h1 class="hero__display">
-            DICCT<span class="accent">'27</span>
-          </h1>
-          <p class="hero__tagline">
-            Deep Intelligence, Computing &amp; Creative Technologies. Three days of peer-reviewed research, live systems, and radical engineering at Graphic Era University, Dehradun.
-          </p>
-          <div class="hero__actions">
-            <button type="button" class="btn btn--signal btn--lg js-open-drawer" data-tier="Early Bird Delegate">
-              Claim Delegate Pass &rarr;
-            </button>
-            <a href="#schedule" class="btn btn--dark-outline btn--lg">View Program</a>
-          </div>
-        </div>
-
-        <div class="hero__right">
-          <div class="hero__photo">
-            <img
-              src="https://images.pexels.com/photos/276175/pexels-photo-276175.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Silver Jubilee lecture hall seating"
-              loading="eager"
-            >
-            <span class="photo-stamp">HALL A // DEHRADUN</span>
+        <div class="container hero__content">
+          <div class="hero__text">
+            <p class="hero__kicker">4th International Conference &middot; NAAC A+ &middot; NIRF Rank 48</p>
+            <h1 class="hero__title">Deep Intelligence, Computing &amp; Creative Technologies</h1>
+            <p class="hero__lead">
+              Graphic Era (Deemed to be University), Dehradun &mdash; three days of peer-reviewed papers, keynotes, and studio labs.
+            </p>
+            <div class="hero__actions">
+              <button type="button" class="btn btn--gold js-open-drawer" data-tier="Early Bird Delegate">Reserve Seat</button>
+              <a href="#program" class="btn btn--ghost-light">View 3-Day Program</a>
+            </div>
           </div>
 
-          <div class="hero__telemetry">
-            <div class="tel-cell">
-              <span class="tel-label">DATES</span>
-              <strong class="tel-val">22–24 APR 2027</strong>
+          <div class="hero__card" aria-label="Quick conference summary">
+            <span class="hero__card-label">22–24 April 2027</span>
+            <p class="hero__card-place">Silver Jubilee Convention Centre<br>Clement Town, Dehradun</p>
+            <div class="hero__card-rule"></div>
+            <div class="hero__card-row">
+              <span>Paper deadline</span>
+              <strong>15 Feb 2027 <em id="dl-days">(--d left)</em></strong>
             </div>
-            <div class="tel-cell">
-              <span class="tel-label">PAPER DEADLINE</span>
-              <strong class="tel-val">15 FEB 2027 <em id="dl-days">(--d)</em></strong>
-            </div>
-            <div class="tel-cell tel-cell--dark" aria-live="off">
-              <span class="tel-label">T-MINUS</span>
-              <div class="t-minus">
-                <span><strong id="cd-d">--</strong>D</span>
-                <span><strong id="cd-h">--</strong>H</span>
-                <span><strong id="cd-m">--</strong>M</span>
-                <span><strong id="cd-s">--</strong>S</span>
-              </div>
+            <div class="hero__card-row" aria-live="off">
+              <span>Opens in</span>
+              <strong class="countdown">
+                <span id="cd-d">--</span>d <span id="cd-h">--</span>h <span id="cd-m">--</span>m <span id="cd-s">--</span>s
+              </strong>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- High-Contrast Ticker Strip -->
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker__track">
-          <span>22–24 APRIL 2027</span>
-          <span>&#9632;</span>
-          <span>SILVER JUBILEE CONVENTION CENTRE</span>
-          <span>&#9632;</span>
-          <span>CALL FOR PAPERS OPEN</span>
-          <span>&#9632;</span>
-          <span>DEHRADUN, INDIA</span>
-          <span>&#9632;</span>
-          <span>4 RESEARCH TRACKS</span>
-          <span>&#9632;</span>
-          <span>22–24 APRIL 2027</span>
-          <span>&#9632;</span>
-          <span>SILVER JUBILEE CONVENTION CENTRE</span>
-          <span>&#9632;</span>
-          <span>CALL FOR PAPERS OPEN</span>
-          <span>&#9632;</span>
-          <span>DEHRADUN, INDIA</span>
-          <span>&#9632;</span>
-          <span>4 RESEARCH TRACKS</span>
-          <span>&#9632;</span>
+      <!-- Bottom Quick Info Strip -->
+      <div class="hero__strip">
+        <div class="container info-strip" aria-label="Conference highlights">
+          <div class="info-cell">
+            <span class="label">Format</span>
+            <strong>In-Person &amp; Hybrid</strong>
+          </div>
+          <div class="info-cell">
+            <span class="label">Tracks</span>
+            <strong>4 Peer-Reviewed</strong>
+          </div>
+          <div class="info-cell">
+            <span class="label">Proceedings</span>
+            <strong>Indexed Publication</strong>
+          </div>
+          <div class="info-cell">
+            <span class="label">Host</span>
+            <strong>Graphic Era University</strong>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 02. MANIFESTO & STATS (Carbon Block) -->
-    <section class="block block--dark" id="manifesto">
-      <div class="wrap">
-        <div class="block-head">
-          <span class="index-tag">01 / MANIFESTO</span>
-          <h2 class="section-title">No fluff. Pure signal.</h2>
-        </div>
-
-        <div class="manifesto-grid">
-          <div class="manifesto-copy">
-            <p class="manifesto-quote">
-              “A university conference must do more than print proceedings—it must build the room where bold ideas survive real engineering.”
-            </p>
-            <p class="manifesto-attr">
-              <strong>Prof. Dr. Kamal Ghanshala</strong> &mdash; President &amp; Founder, Graphic Era (Deemed to be University)
+    <!-- 02. OVERVIEW (Asymmetric Quote + 2x2 Stats) -->
+    <section class="section section--tinted" id="overview">
+      <div class="container">
+        <div class="overview-grid">
+          <div class="overview-left">
+            <p class="eyebrow">Overview</p>
+            <blockquote class="quote">
+              “A university conference must do more than publish proceedings—it must create the intellectual room where bold ideas meet real engineering discipline.”
+            </blockquote>
+            <p class="quote-attr">
+              <strong>Prof. Dr. Kamal Ghanshala</strong><br>
+              President &amp; Founder, Graphic Era (Deemed to be University)
             </p>
           </div>
 
-          <div class="metrics-matrix">
-            <div class="metric">
-              <strong>15.5K+</strong>
-              <span>PUBLISHED PATENTS</span>
+          <div class="overview-right">
+            <div class="stats-2x2">
+              <div class="stat">
+                <strong>15,500+</strong>
+                <span>Published Patents</span>
+              </div>
+              <div class="stat">
+                <strong>240+</strong>
+                <span>Granted Patents</span>
+              </div>
+              <div class="stat">
+                <strong>100+</strong>
+                <span>Incubated Startups (TBI)</span>
+              </div>
+              <div class="stat">
+                <strong>65+</strong>
+                <span>Countries Represented</span>
+              </div>
             </div>
-            <div class="metric">
-              <strong>240+</strong>
-              <span>GRANTED PATENTS</span>
-            </div>
-            <div class="metric">
-              <strong>100+</strong>
-              <span>TBI STARTUPS</span>
-            </div>
-            <div class="metric">
-              <strong>65+</strong>
-              <span>COUNTRIES</span>
-            </div>
-          </div>
-        </div>
 
-        <div class="partners-strip">
-          <span class="mono-label">ECOSYSTEM</span>
-          <div class="partners-items">
-            <span>AICTE</span>
-            <span>DST-SERB</span>
-            <span>DBT INDIA</span>
-            <span>UCOST</span>
-            <span>USERC</span>
-            <span>SPL · ISRO</span>
-            <span>TONGJI UNIV</span>
+            <div class="eco-block">
+              <span class="label">Research Ecosystem</span>
+              <p>AICTE &middot; DST-SERB &middot; DBT India &middot; UCOST &middot; USERC &middot; SPL ISRO Kerala &middot; Tongji University</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 03. INTERACTIVE TRACK MATRIX -->
-    <section class="block" id="tracks">
-      <div class="wrap">
-        <div class="block-head block-head--row">
-          <div>
-            <span class="index-tag">02 / CALL FOR PAPERS</span>
-            <h2 class="section-title">Research Tracks</h2>
+    <!-- 03. PROGRAM & SCHEDULE (Split Sticky Controls + Agenda Column) -->
+    <section class="section" id="program">
+      <div class="container">
+        <div class="program-layout">
+          <aside class="program-controls">
+            <p class="eyebrow">Schedule</p>
+            <h2 class="sec-title">3-Day Program</h2>
+            <p class="sec-desc">Select a day or filter by track to plan your sessions.</p>
+
+            <div class="control-block">
+              <span class="label">Conference Day</span>
+              <div class="day-list" role="tablist" aria-label="Select conference day">
+                <button type="button" class="day-item is-active" role="tab" aria-selected="true" data-day="1">
+                  <strong>Day 01</strong>
+                  <span>22 April 2027</span>
+                </button>
+                <button type="button" class="day-item" role="tab" aria-selected="false" data-day="2">
+                  <strong>Day 02</strong>
+                  <span>23 April 2027</span>
+                </button>
+                <button type="button" class="day-item" role="tab" aria-selected="false" data-day="3">
+                  <strong>Day 03</strong>
+                  <span>24 April 2027</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <span class="label">Filter Track</span>
+              <div class="filter-wrap" role="group" aria-label="Filter by track">
+                <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="Keynote">Keynotes</button>
+                <button type="button" class="filter-btn" data-filter="AI & HPC">AI &amp; HPC</button>
+                <button type="button" class="filter-btn" data-filter="Design">Design</button>
+                <button type="button" class="filter-btn" data-filter="Systems">Bio &amp; Sys</button>
+              </div>
+            </div>
+          </aside>
+
+          <div class="agenda" id="agenda" role="region" aria-live="polite">
+            <!-- Populated by script.js -->
           </div>
-          <p class="head-note">Double-blind peer review. Deadline: 15 February 2027.</p>
-        </div>
-
-        <div class="track-list" id="track-list">
-          <article class="track-item is-open" data-track-item>
-            <button type="button" class="track-item__trigger" aria-expanded="true">
-              <span class="track-item__num">01</span>
-              <span class="track-item__title">AI &amp; High-Performance Computing</span>
-              <span class="track-item__code">TRK-AI</span>
-              <span class="track-item__icon" aria-hidden="true">−</span>
-            </button>
-            <div class="track-item__panel">
-              <p>Foundation models, quantized edge inference, energy-aware GPU clusters, and verifiable machine learning architectures from GEU’s Centre for AI &amp; HPC.</p>
-              <div class="tag-row">
-                <span>EXPLAINABLE AI</span>
-                <span>EDGE INFERENCE</span>
-                <span>QUANTUM-READY</span>
-                <span>GPU SCHEDULING</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="track-item" data-track-item>
-            <button type="button" class="track-item__trigger" aria-expanded="false">
-              <span class="track-item__num">02</span>
-              <span class="track-item__title">Interaction Design &amp; Graphics</span>
-              <span class="track-item__code">TRK-UX</span>
-              <span class="track-item__icon" aria-hidden="true">+</span>
-            </button>
-            <div class="track-item__panel" hidden>
-              <p>Human-computer interaction, real-time WebGPU shaders, editorial typography, spatial interfaces, and low-noise software design systems.</p>
-              <div class="tag-row">
-                <span>WEBGPU</span>
-                <span>DESIGN SYSTEMS</span>
-                <span>TYPOGRAPHY</span>
-                <span>HCI LAB</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="track-item" data-track-item>
-            <button type="button" class="track-item__trigger" aria-expanded="false">
-              <span class="track-item__num">03</span>
-              <span class="track-item__title">Computational Biology &amp; Climate</span>
-              <span class="track-item__code">TRK-BIO</span>
-              <span class="track-item__icon" aria-hidden="true">+</span>
-            </button>
-            <div class="track-item__panel" hidden>
-              <p>Bioinformatics pipelines, precision agriculture, remote environmental telemetry, and resilient food ecosystems extending BIOCOM 2026.</p>
-              <div class="tag-row">
-                <span>GENOMICS</span>
-                <span>CLIMATE SENSING</span>
-                <span>SUSTAINABLE FOOD</span>
-                <span>GREEN MATERIALS</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="track-item" data-track-item>
-            <button type="button" class="track-item__trigger" aria-expanded="false">
-              <span class="track-item__num">04</span>
-              <span class="track-item__title">Embedded Systems &amp; Ventures</span>
-              <span class="track-item__code">TRK-SYS</span>
-              <span class="track-item__icon" aria-hidden="true">+</span>
-            </button>
-            <div class="track-item__panel" hidden>
-              <p>Cyber-physical security, mobile engineering via the iOS Student Developer Program, autonomous robotics, and deep-tech commercialization through TBI.</p>
-              <div class="tag-row">
-                <span>IOT SECURITY</span>
-                <span>IOS ARCH</span>
-                <span>ROBOTICS</span>
-                <span>TBI STARTUPS</span>
-              </div>
-            </div>
-          </article>
         </div>
       </div>
     </section>
 
-    <!-- 04. SPEAKERS EXHIBITION GRID -->
-    <section class="block block--dark" id="speakers">
-      <div class="wrap">
-        <div class="block-head block-head--row">
+    <!-- 04. SPEAKERS (2x2 Horizontal Media Cards) -->
+    <section class="section section--tinted" id="speakers">
+      <div class="container">
+        <div class="sec-head">
           <div>
-            <span class="index-tag">03 / KEYNOTES</span>
-            <h2 class="section-title">Speakers</h2>
+            <p class="eyebrow">Keynote Voices</p>
+            <h2 class="sec-title">Speakers</h2>
           </div>
-          <p class="head-note">Click any portrait to open the full talk abstract.</p>
+          <p class="sec-desc">Select any speaker to read their full abstract and biography.</p>
         </div>
 
-        <div class="speaker-grid">
-          <button type="button" class="sp-card" data-idx="0">
-            <div class="sp-card__photo">
-              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Dr. Ananya Kulkarni" loading="lazy">
-              <span class="sp-card__idx">K—01</span>
+        <div class="speakers-2x2">
+          <button type="button" class="sp-row" data-idx="0">
+            <div class="sp-row__img">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Dr. Ananya Kulkarni" loading="lazy">
             </div>
-            <div class="sp-card__info">
+            <div class="sp-row__body">
+              <span class="label">Keynote 01</span>
               <h3>Dr. Ananya Kulkarni</h3>
-              <p>Centre for AI &amp; HPC · Dehradun</p>
-              <span class="sp-card__open">OPEN DOSSIER &nearr;</span>
+              <p>Director, Distributed AI Systems &middot; Centre for AI &amp; HPC, Dehradun</p>
+              <span class="sp-row__cta">Read abstract &rarr;</span>
             </div>
           </button>
 
-          <button type="button" class="sp-card" data-idx="1">
-            <div class="sp-card__photo">
-              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80" alt="Prof. Henrik Lindholm" loading="lazy">
-              <span class="sp-card__idx">K—02</span>
+          <button type="button" class="sp-row" data-idx="1">
+            <div class="sp-row__img">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" alt="Prof. Henrik Lindholm" loading="lazy">
             </div>
-            <div class="sp-card__info">
+            <div class="sp-row__body">
+              <span class="label">Keynote 02</span>
               <h3>Prof. Henrik Lindholm</h3>
-              <p>Nordic Institute of Visual Media</p>
-              <span class="sp-card__open">OPEN DOSSIER &nearr;</span>
+              <p>Chair of Computational Design &middot; Nordic Institute of Visual Media</p>
+              <span class="sp-row__cta">Read abstract &rarr;</span>
             </div>
           </button>
 
-          <button type="button" class="sp-card" data-idx="2">
-            <div class="sp-card__photo">
-              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80" alt="Dr. Mei-Ling Zhou" loading="lazy">
-              <span class="sp-card__idx">K—03</span>
+          <button type="button" class="sp-row" data-idx="2">
+            <div class="sp-row__img">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80" alt="Dr. Mei-Ling Zhou" loading="lazy">
             </div>
-            <div class="sp-card__info">
+            <div class="sp-row__body">
+              <span class="label">Keynote 03</span>
               <h3>Dr. Mei-Ling Zhou</h3>
-              <p>Tongji University · Shanghai</p>
-              <span class="sp-card__open">OPEN DOSSIER &nearr;</span>
+              <p>Principal Researcher, Smart Cities &middot; Tongji University, Shanghai</p>
+              <span class="sp-row__cta">Read abstract &rarr;</span>
             </div>
           </button>
 
-          <button type="button" class="sp-card" data-idx="3">
-            <div class="sp-card__photo">
-              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" alt="Rohan Deshmukh" loading="lazy">
-              <span class="sp-card__idx">PL—01</span>
+          <button type="button" class="sp-row" data-idx="3">
+            <div class="sp-row__img">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Rohan Deshmukh" loading="lazy">
             </div>
-            <div class="sp-card__info">
+            <div class="sp-row__body">
+              <span class="label">Plenary</span>
               <h3>Rohan Deshmukh</h3>
-              <p>Apex Cloud Systems · Bengaluru</p>
-              <span class="sp-card__open">OPEN DOSSIER &nearr;</span>
+              <p>VP of Platform Engineering &middot; Apex Cloud Systems, Bengaluru</p>
+              <span class="sp-row__cta">Read abstract &rarr;</span>
             </div>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 05. TERMINAL SCHEDULE BOARD -->
-    <section class="block" id="schedule">
-      <div class="wrap">
-        <div class="block-head block-head--row">
+    <!-- 05. RESEARCH TRACKS (4-Column Index Band) -->
+    <section class="section" id="tracks">
+      <div class="container">
+        <div class="sec-head">
           <div>
-            <span class="index-tag">04 / TIMETABLE</span>
-            <h2 class="section-title">Program Board</h2>
+            <p class="eyebrow">Call for Papers</p>
+            <h2 class="sec-title">Research Tracks</h2>
           </div>
-
-          <div class="day-tabs" role="tablist" aria-label="Select day">
-            <button type="button" class="day-tab is-active" role="tab" aria-selected="true" data-day="1">D01 // 22 APR</button>
-            <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="2">D02 // 23 APR</button>
-            <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="3">D03 // 24 APR</button>
-          </div>
+          <p class="sec-desc">Double-blind peer review. Submit before 15 February 2027.</p>
         </div>
 
-        <div class="filter-bar" role="group" aria-label="Filter sessions">
-          <button type="button" class="chip-btn is-active" data-filter="all">ALL</button>
-          <button type="button" class="chip-btn" data-filter="Keynote">KEYNOTES</button>
-          <button type="button" class="chip-btn" data-filter="AI & HPC">AI &amp; HPC</button>
-          <button type="button" class="chip-btn" data-filter="Design">DESIGN</button>
-          <button type="button" class="chip-btn" data-filter="Systems">BIO &amp; SYS</button>
-        </div>
-
-        <div class="board" id="board" role="region" aria-live="polite">
-          <!-- Populated dynamically -->
-        </div>
-      </div>
-    </section>
-
-    <!-- 06. DELEGATE PASSES -->
-    <section class="block block--signal" id="passes">
-      <div class="wrap">
-        <div class="block-head block-head--row">
-          <div>
-            <span class="index-tag index-tag--dark">05 / ADMISSION</span>
-            <h2 class="section-title">Delegate Passes</h2>
-          </div>
-          <p class="head-note head-note--dark">Full 3-day access, digital proceedings &amp; live labs.</p>
-        </div>
-
-        <div class="pass-grid">
-          <article class="pass-box">
-            <span class="pass-box__tier">TIER 01</span>
-            <h3>Student / Scholar</h3>
-            <p class="pass-box__price">&#8377;2,500</p>
-            <ul>
-              <li>3-day keynote &amp; track entry</li>
-              <li>Poster session eligibility</li>
-              <li>Verified digital certificate</li>
-              <li>Campus lunches &amp; coffee</li>
-            </ul>
-            <button type="button" class="btn btn--dark btn--full js-open-drawer" data-tier="Student / Scholar">Issue Pass &rarr;</button>
+        <div class="tracks-4col">
+          <article class="track-col">
+            <span class="track-num">01</span>
+            <h3>AI &amp; Computing</h3>
+            <p>Foundation models, energy-aware GPU clusters, edge inference, and verifiable machine learning.</p>
+            <span class="track-topics">Explainable AI &middot; Edge &middot; HPC</span>
           </article>
 
-          <article class="pass-box pass-box--featured">
-            <span class="pass-box__flag">POPULAR</span>
-            <span class="pass-box__tier">TIER 02</span>
-            <h3>Faculty / Academic</h3>
-            <p class="pass-box__price">&#8377;5,500</p>
-            <ul>
-              <li>Everything in Student tier</li>
-              <li>1 indexed paper publication</li>
-              <li>AI &amp; HPC studio workshops</li>
-              <li>Gala dinner on Silver Jubilee Lawn</li>
-            </ul>
-            <button type="button" class="btn btn--signal btn--full js-open-drawer" data-tier="Faculty / Academic">Issue Pass &rarr;</button>
+          <article class="track-col">
+            <span class="track-num">02</span>
+            <h3>Design &amp; Graphics</h3>
+            <p>Human-computer interaction, WebGPU rendering, editorial typography, and precision design systems.</p>
+            <span class="track-topics">HCI &middot; WebGPU &middot; Systems</span>
           </article>
 
-          <article class="pass-box">
-            <span class="pass-box__tier">TIER 03</span>
-            <h3>Industry / Corporate</h3>
-            <p class="pass-box__price">&#8377;9,500</p>
-            <ul>
-              <li>Priority front-row seating</li>
-              <li>TBI startup showcase floor</li>
-              <li>Speaker &amp; recruiter roundtable</li>
-              <li>Proceedings + GST invoice</li>
-            </ul>
-            <button type="button" class="btn btn--dark btn--full js-open-drawer" data-tier="Industry / Corporate">Issue Pass &rarr;</button>
+          <article class="track-col">
+            <span class="track-num">03</span>
+            <h3>Bio &amp; Sustainability</h3>
+            <p>Bioinformatics pipelines, precision agriculture, climate telemetry, and resilient food ecosystems.</p>
+            <span class="track-topics">Genomics &middot; Climate &middot; Green Tech</span>
+          </article>
+
+          <article class="track-col">
+            <span class="track-num">04</span>
+            <h3>Embedded Systems</h3>
+            <p>Cyber-physical security, mobile prototypes via the iOS Developer Program, and TBI venture incubation.</p>
+            <span class="track-topics">IoT &middot; Mobile &middot; Ventures</span>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 07. VENUE -->
-    <section class="block" id="venue">
-      <div class="wrap">
-        <div class="block-head">
-          <span class="index-tag">06 / COORDINATES</span>
-          <h2 class="section-title">Venue</h2>
+    <!-- 06. DELEGATE PASSES (Horizontal Comparison Matrix) -->
+    <section class="section section--navy" id="passes">
+      <div class="container">
+        <div class="sec-head sec-head--dark">
+          <div>
+            <p class="eyebrow eyebrow--gold">Registration</p>
+            <h2 class="sec-title text-white">Delegate Passes</h2>
+          </div>
+          <p class="sec-desc text-light-muted">Full 3-day hall access, studio labs, digital proceedings, and hospitality.</p>
         </div>
 
-        <div class="venue-split">
-          <div class="venue-photo">
-            <img
-              src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80"
-              alt="Graphic Era university campus building"
-              loading="lazy"
-            >
-            <span class="photo-stamp">30.2686° N // 77.9949° E</span>
-          </div>
+        <div class="passes-rows">
+          <article class="pass-row">
+            <div class="pass-row__tier">
+              <span class="label">Tier 01</span>
+              <h3>Student / Scholar</h3>
+            </div>
+            <p class="pass-row__desc">3-day keynote &amp; track access, poster session eligibility, verified certificate, campus lunches.</p>
+            <strong class="pass-row__price">₹2,500</strong>
+            <button type="button" class="btn btn--ghost-light btn--sm js-open-drawer" data-tier="Student / Scholar">Select Pass</button>
+          </article>
 
-          <div class="venue-data">
-            <h3>Silver Jubilee Convention Centre</h3>
+          <article class="pass-row pass-row--featured">
+            <div class="pass-row__tier">
+              <span class="label">Tier 02 &middot; Recommended</span>
+              <h3>Faculty / Academic</h3>
+            </div>
+            <p class="pass-row__desc">Full access, 1 paper proceedings publication, AI &amp; HPC studio labs, gala dinner on Silver Jubilee Lawn.</p>
+            <strong class="pass-row__price">₹5,500</strong>
+            <button type="button" class="btn btn--primary btn--sm js-open-drawer" data-tier="Faculty / Academic">Select Pass</button>
+          </article>
+
+          <article class="pass-row">
+            <div class="pass-row__tier">
+              <span class="label">Tier 03</span>
+              <h3>Industry / Corporate</h3>
+            </div>
+            <p class="pass-row__desc">Priority front-row seating, TBI startup showcase floor, speaker roundtable, official GST invoice.</p>
+            <strong class="pass-row__price">₹9,500</strong>
+            <button type="button" class="btn btn--ghost-light btn--sm js-open-drawer" data-tier="Industry / Corporate">Select Pass</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. VENUE & CONTACT -->
+    <section class="section" id="venue">
+      <div class="container">
+        <div class="venue-grid">
+          <div class="venue-left">
+            <p class="eyebrow">Venue &amp; Travel</p>
+            <h2 class="sec-title">Silver Jubilee Convention Centre</h2>
             <p class="venue-addr">
               Graphic Era (Deemed to be University)<br>
               566/6, Bell Road, Society Area, Clement Town<br>
               Dehradun, Uttarakhand &ndash; 248002, India
             </p>
-            <dl class="spec-table">
-              <div><dt>AIRPORT (DED)</dt><dd>~32 KM &middot; 55 MIN</dd></div>
-              <div><dt>RAILWAY STN</dt><dd>~8.5 KM &middot; 20 MIN</dd></div>
-              <div><dt>ENQUIRY</dt><dd><a href="tel:18002701280">1800 270 1280</a></dd></div>
-              <div><dt>DESK</dt><dd><a href="tel:18008906027">1800 890 6027</a></dd></div>
-              <div><dt>EMAIL</dt><dd><a href="mailto:enquiry@geu.ac.in">enquiry@geu.ac.in</a></dd></div>
+            <dl class="venue-dl">
+              <div><dt>Dehradun Airport (DED)</dt><dd>~32 km &middot; 55 min</dd></div>
+              <div><dt>Railway Station</dt><dd>~8.5 km &middot; 20 min</dd></div>
+              <div><dt>General Enquiry</dt><dd><a href="tel:18002701280">1800 270 1280</a></dd></div>
+              <div><dt>Admissions Desk</dt><dd><a href="tel:18008906027">1800 890 6027</a></dd></div>
+              <div><dt>Email</dt><dd><a href="mailto:enquiry@geu.ac.in">enquiry@geu.ac.in</a></dd></div>
             </dl>
-            <a class="btn btn--dark-outline" href="https://geu.ac.in/" target="_blank" rel="noopener noreferrer">Official GEU Portal &nearr;</a>
+            <a class="btn btn--outline btn--sm" href="https://geu.ac.in/" target="_blank" rel="noopener noreferrer">Official GEU Portal &nearr;</a>
           </div>
+
+          <figure class="venue-photo">
+            <img
+              src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80"
+              alt="Graphic Era university campus building"
+              loading="lazy"
+            >
+            <figcaption>30.2686° N, 77.9949° E &middot; 15 Acres &middot; Dehradun</figcaption>
+          </figure>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Oversized Footer -->
   <footer class="footer">
-    <div class="wrap">
-      <div class="footer__top">
-        <p>&copy; 2027 Graphic Era (Deemed to be University), Dehradun.</p>
-        <p>NAAC A+ &middot; NIRF RANK 48 &middot; 22–24 APRIL 2027</p>
-      </div>
-      <div class="footer__mega" aria-hidden="true">DICCT&nbsp;'27</div>
+    <div class="container footer-inner">
+      <p><strong>DICCT 2027</strong> &mdash; Graphic Era (Deemed to be University), Dehradun</p>
+      <p>NAAC A+ &middot; NIRF Rank 48 &middot; 22–24 April 2027</p>
     </div>
   </footer>
 
-  <!-- Speaker Dossier Modal -->
+  <!-- Speaker Modal -->
   <div class="backdrop" id="sp-backdrop" hidden></div>
-  <div class="dossier" id="sp-modal" role="dialog" aria-modal="true" hidden>
-    <button type="button" class="close-x" id="sp-close" aria-label="Close dossier">&times;</button>
-    <span class="index-tag" id="sp-tag">K—01</span>
+  <div class="modal" id="sp-modal" role="dialog" aria-modal="true" hidden>
+    <button type="button" class="close-btn" id="sp-close" aria-label="Close speaker modal">&times;</button>
+    <span class="label" id="sp-tag">Keynote</span>
     <h3 id="sp-name"></h3>
-    <p class="dossier__org" id="sp-org"></p>
-    <div class="dossier__rule"></div>
-    <span class="mono-label">TALK</span>
-    <p class="dossier__talk" id="sp-talk"></p>
-    <span class="mono-label">BIOGRAPHY</span>
-    <p class="dossier__bio" id="sp-bio"></p>
+    <p class="modal__org" id="sp-org"></p>
+    <div class="modal__rule"></div>
+    <p class="modal__talk" id="sp-talk"></p>
+    <p class="modal__bio" id="sp-bio"></p>
   </div>
 
-  <!-- Live Badge / Pass Registration Drawer -->
+  <!-- Registration Drawer -->
   <div class="backdrop" id="dr-backdrop" hidden></div>
-  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-heading" hidden>
     <div class="drawer__head">
       <div>
-        <span class="index-tag">PASS ISSUER</span>
-        <h3 id="drawer-title">Generate Delegate Badge</h3>
+        <span class="label">DICCT 2027</span>
+        <h3 id="drawer-heading">Delegate Registration</h3>
       </div>
-      <button type="button" class="close-x" id="dr-close" aria-label="Close drawer">&times;</button>
-    </div>
-
-    <!-- Live Preview Badge -->
-    <div class="live-badge" aria-live="polite">
-      <div class="live-badge__top">
-        <span>DICCT '27 // DEHRADUN</span>
-        <span id="badge-code">GEU-27-00000</span>
-      </div>
-      <strong class="live-badge__name" id="badge-name">YOUR NAME</strong>
-      <span class="live-badge__org" id="badge-org">INSTITUTION / ORGANIZATION</span>
-      <div class="live-badge__bottom">
-        <span id="badge-tier">FACULTY / ACADEMIC</span>
-        <span class="barcode" aria-hidden="true">||| || ||| | |||| || |</span>
-      </div>
+      <button type="button" class="close-btn" id="dr-close" aria-label="Close drawer">&times;</button>
     </div>
 
     <form id="reg-form" class="drawer__form" novalidate>
-      <label>FULL NAME
-        <input type="text" name="name" id="in-name" placeholder="Dr. / Mr. / Ms. Full Name" required>
+      <label>Full Name
+        <input type="text" name="name" placeholder="Dr. / Mr. / Ms. Full Name" required>
       </label>
-      <label>INSTITUTIONAL EMAIL
-        <input type="email" name="email" id="in-email" placeholder="name@institution.edu" required>
+      <label>Email Address
+        <input type="email" name="email" placeholder="name@institution.edu" required>
       </label>
-      <label>ORGANIZATION
-        <input type="text" name="org" id="in-org" placeholder="Graphic Era University" required>
+      <label>Organization / University
+        <input type="text" name="org" placeholder="Graphic Era University" required>
       </label>
-      <label>PASS TIER
-        <select name="tier" id="in-tier">
+      <label>Delegate Pass
+        <select name="tier" id="drawer-tier">
           <option value="Student / Scholar">Student / Scholar — ₹2,500</option>
           <option value="Faculty / Academic">Faculty / Academic — ₹5,500</option>
           <option value="Industry / Corporate">Industry / Corporate — ₹9,500</option>
@@ -534,17 +447,21 @@
         </select>
       </label>
       <p class="form-err" id="form-err" role="alert" hidden></p>
-      <button type="submit" class="btn btn--signal btn--full btn--lg">Confirm &amp; Issue Pass &rarr;</button>
+      <button type="submit" class="btn btn--primary btn--full">Confirm Provisional Pass</button>
     </form>
 
     <div id="reg-done" class="reg-done" hidden>
-      <p class="index-tag">STATUS: ISSUED</p>
-      <h4>Badge Ready</h4>
+      <span class="label">Confirmed</span>
+      <h4>Pass Issued</h4>
       <p id="done-msg"></p>
-      <button type="button" class="btn btn--dark-outline btn--full" id="done-close">Close</button>
+      <div class="ref-box">
+        <span>Reference ID</span>
+        <strong id="done-ref"></strong>
+      </div>
+      <button type="button" class="btn btn--outline btn--full" id="done-close">Done</button>
     </div>
   </aside>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
