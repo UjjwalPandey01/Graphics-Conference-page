@@ -158,6 +158,54 @@
     ]
   };
 
+  /* ---------- Hero Cursor-Reactive Orbital Background ---------- */
+  const heroSection = document.getElementById('top');
+  const heroLayers = Array.from(document.querySelectorAll('.hero-bg__layer'));
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (heroSection && heroLayers.length && !prefersReduced) {
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let rafId = null;
+
+    const animateLayers = () => {
+      currentX += (targetX - currentX) * 0.08;
+      currentY += (targetY - currentY) * 0.08;
+
+      heroLayers.forEach((layer) => {
+        const depth = Number(layer.dataset.depth) || 0.03;
+        const tx = (currentX * depth * 100).toFixed(2);
+        const ty = (currentY * depth * 100).toFixed(2);
+        layer.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+      });
+
+      if (Math.abs(targetX - currentX) > 0.001 || Math.abs(targetY - currentY) > 0.001) {
+        rafId = requestAnimationFrame(animateLayers);
+      } else {
+        rafId = null;
+      }
+    };
+
+    const queueAnimation = () => {
+      if (!rafId) rafId = requestAnimationFrame(animateLayers);
+    };
+
+    heroSection.addEventListener('pointermove', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      targetX = (e.clientX - rect.left) / rect.width - 0.5;
+      targetY = (e.clientY - rect.top) / rect.height - 0.5;
+      queueAnimation();
+    });
+
+    heroSection.addEventListener('pointerleave', () => {
+      targetX = 0;
+      targetY = 0;
+      queueAnimation();
+    });
+  }
+
   /* ---------- Sticky Header ---------- */
   const header = document.getElementById('site-header');
   const onScroll = () => {
@@ -267,7 +315,7 @@
   /* ---------- Interactive Schedule Filtering ---------- */
   const scheduleList = document.getElementById('schedule-list');
   const dayButtons = Array.from(document.querySelectorAll('.tab-btn'));
-  const trackButtons = Array.from(document.querySelectorAll('.filter-pill'));
+  const trackButtons = Array.from(document.querySelectorAll('.filter-pill[data-track]'));
 
   let activeDay = 1;
   let activeTrack = 'all';
@@ -626,7 +674,13 @@
           <td><span class="micro-badge">${item.track}</span></td>
           <td><span class="micro-badge ${item.badge === 'Best Paper' ? 'micro-badge--gold' : ''}">${item.badge}</span></td>
           <td class="text-right">
-            <button type="button" class="archive-view-btn" data-archive-code="${item.code}">Abstract &nearr;</button>
+            <button type="button" class="archive-view-btn" data-archive-code="${item.code}">
+              <span>Abstract</span>
+              <svg class="archive-view-btn__icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </button>
           </td>
         </tr>`
       )

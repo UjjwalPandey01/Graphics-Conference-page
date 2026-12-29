@@ -104,9 +104,62 @@
   </div>
 
   <main id="main-content">
-    <!-- 01. HERO (Light & Crisp Editorial Canvas + Elevated Dossier Card + Navy Stats Strip) -->
+    <!-- 01. HERO (Light Editorial Canvas + Cursor-Reactive Orbital Network + Dossier Card) -->
     <section class="hero hero--light" id="top">
-      <div class="container">
+      <!-- Interactive Cursor-Reactive Background SVG Layers -->
+      <div class="hero-bg" aria-hidden="true">
+        <svg class="hero-bg__layer" data-depth="0.025" viewBox="0 0 1440 680" fill="none" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="glow-gold" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+              <stop offset="32%" stop-color="#FFCB05" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#FFCB05" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="glow-indigo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#6B74B5" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#6B74B5" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- Fine subtle orbital arcs -->
+          <circle cx="1160" cy="360" r="390" stroke="#9AA0C2" stroke-opacity="0.28" stroke-width="1"/>
+          <circle cx="1160" cy="360" r="290" stroke="#E5B654" stroke-opacity="0.78" stroke-width="1.6"/>
+          <circle cx="180" cy="540" r="340" stroke="#9AA0C2" stroke-opacity="0.22" stroke-width="1"/>
+          <circle cx="180" cy="540" r="220" stroke="#E5B654" stroke-opacity="0.42" stroke-width="1.25"/>
+          <!-- Fine connecting network lines -->
+          <g stroke="#7A82A8" stroke-opacity="0.28" stroke-width="1">
+            <line x1="872" y1="312" x2="725" y2="255"/>
+            <line x1="872" y1="312" x2="958" y2="165"/>
+            <line x1="872" y1="312" x2="1040" y2="490"/>
+            <line x1="958" y1="165" x2="1175" y2="102"/>
+            <line x1="958" y1="165" x2="765" y2="90"/>
+            <line x1="725" y1="255" x2="640" y2="420"/>
+            <line x1="345" y1="400" x2="220" y2="195"/>
+            <line x1="345" y1="400" x2="520" y2="560"/>
+          </g>
+        </svg>
+
+        <svg class="hero-bg__layer" data-depth="0.055" viewBox="0 0 1440 680" fill="none" preserveAspectRatio="xMidYMid slice">
+          <!-- Glowing golden nodes -->
+          <circle cx="872" cy="312" r="34" fill="url(#glow-gold)"/>
+          <circle cx="872" cy="312" r="7" fill="#FFFFFF" stroke="#E5B654" stroke-width="1.5"/>
+
+          <circle cx="958" cy="165" r="24" fill="url(#glow-gold)"/>
+          <circle cx="958" cy="165" r="5" fill="#FFFFFF" stroke="#E5B654" stroke-width="1.25"/>
+
+          <circle cx="345" cy="400" r="22" fill="url(#glow-gold)"/>
+          <circle cx="345" cy="400" r="4.5" fill="#FFFFFF" stroke="#E5B654" stroke-width="1.25"/>
+
+          <!-- Soft slate/indigo ambient orbs -->
+          <circle cx="725" cy="255" r="26" fill="url(#glow-indigo)"/>
+          <circle cx="765" cy="90" r="6" fill="#B8BDD8" fill-opacity="0.7"/>
+          <circle cx="640" cy="420" r="5" fill="#B8BDD8" fill-opacity="0.65"/>
+          <circle cx="1040" cy="490" r="18" fill="url(#glow-indigo)"/>
+          <circle cx="220" cy="195" r="16" fill="url(#glow-indigo)"/>
+          <circle cx="520" cy="560" r="4.5" fill="#B8BDD8" fill-opacity="0.6"/>
+        </svg>
+      </div>
+
+      <div class="container hero__container">
         <div class="hero__grid">
           <div class="hero__content">
             <span class="overview-eyebrow reveal">4th International Edition &middot; NAAC A+ &middot; NIRF 48th</span>
@@ -419,7 +472,6 @@
             <button type="button" class="filter-pill" data-archive-filter="Best Paper">Best Paper</button>
           </div>
           <div class="archive-toolbar__right">
-            <span class="count-badge" id="archive-count" aria-label="Visible results">08</span>
             <label class="archive-search">
               <span class="sr-only">Search proceedings archive</span>
               <input type="search" id="archive-search" placeholder="Search title, author, or code...">
