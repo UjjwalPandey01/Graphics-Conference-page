@@ -66,7 +66,10 @@
 
   const tick = () => {
     const now = Date.now();
-    document.getElementById('dl-days').textContent = `(${Math.max(0, Math.ceil((dlTime - now) / 86400000))}d left)`;
+    const dlEl = document.getElementById('dl-days');
+    if (dlEl) {
+      dlEl.textContent = `(${Math.max(0, Math.ceil((dlTime - now) / 86400000))}d left)`;
+    }
     const diff = Math.max(0, confTime - now);
     document.getElementById('cd-d').textContent = String(Math.floor(diff / 86400000));
     document.getElementById('cd-h').textContent = pad(Math.floor((diff / 3600000) % 24));
